@@ -14,8 +14,10 @@ export default function InterviewFields() {
 
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {ITV_FIELDS.map((f) => (
-            <div
+            <button
+              type="button"
               key={f.key}
+              onClick={() => { window.location.href = `/interview/${f.key}`; }}
               className="group rounded-2xl border border-slate-100 bg-slate-50 p-6 text-center transition hover:border-seum-blue hover:bg-white hover:shadow-lg"
             >
               <span className="inline-block rounded-full bg-seum-navy/5 px-3 py-1 text-[11px] font-bold text-seum-blue">
@@ -23,7 +25,8 @@ export default function InterviewFields() {
               </span>
               <h3 className="mt-4 text-lg font-extrabold text-seum-navy">{f.label}</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-500">{f.desc}</p>
-            </div>
+              <p className="mt-4 text-xs font-bold text-seum-blue">자세히 보기 →</p>
+            </button>
           ))}
         </div>
       </div>

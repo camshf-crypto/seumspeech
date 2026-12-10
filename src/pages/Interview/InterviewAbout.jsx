@@ -3,7 +3,7 @@ import { useSiteImage } from "../../lib/useSiteImage";
 
 export default function InterviewAbout() {
   const go = (url) => { window.location.href = url; };
-  const principalImg = useSiteImage("interview_principalImg");
+  const principalImg = useSiteImage("interview_principalImg", "/images/principal.jpg");
 
   return (
     <div className="bg-white">

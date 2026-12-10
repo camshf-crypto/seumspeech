@@ -1,6 +1,9 @@
 import { ITV_REVIEWS } from "../../interviewConfig";
 
 export default function InterviewReviews() {
+  // 후기가 하나도 없으면 이 칸을 통째로 숨긴다
+  if (!ITV_REVIEWS.length) return null;
+
   return (
     <section className="bg-seum-navy py-20">
       <div className="mx-auto max-w-5xl px-6">

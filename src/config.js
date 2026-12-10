@@ -96,7 +96,7 @@ export const INTRO = {
     title: "세움면접",
     desc1: "최종 합격 결과로 증명합니다!!",
     desc2: "역전시키는 합격의 비결",
-    keywords: ["고입", "대입", "중고신입학교", "자소서컨설팅"],
+    keywords: ["공무원", "공기업", "경력직", "임원"],
     btn: "면접 홈페이지 바로가기",
     link: "/interview",
     bg: "",

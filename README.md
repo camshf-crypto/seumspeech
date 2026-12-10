@@ -77,3 +77,27 @@ seumspeech-site/
 
 Framework Preset 은 자동으로 Vite 로 잡힙니다.
 ```
+
+## 폴더 안내 (어디를 고치면 되나)
+
+```
+src/
+├─ config.js              스피치 사이트 글·메뉴·연락처
+├─ interviewConfig.js     면접 사이트 글·메뉴 (인사말, 분야, 과정, 합격후기)
+├─ App.jsx                페이지 주소(라우터)
+├─ components/            스피치 사이트 화면 조각 (Hero, Steps 8단계, Footer …)
+│  └─ interview/          면접 사이트 화면 조각 (헤더, 첫 화면, 분야, 과정, 후기, 갤러리)
+├─ pages/                 스피치 사이트 페이지
+│  ├─ Interview/          면접 사이트 페이지 (메인 InterviewHome, 소개, 공무원·공기업·경력직 …)
+│  ├─ student/            LMS 학생 화면
+│  ├─ teacher/            LMS 선생님 화면
+│  └─ admin/              LMS 원장 화면
+├─ lib/                   Supabase 연결, 사진 불러오기(useSiteImage) 등 공통
+└─ hook/                  여러 화면이 같이 쓰는 훅
+public/images/            사이트 사진 (principal.jpg 원장, steps_bg.jpg 8단계 배경)
+supabase/functions/       Edge Function
+android/                  안드로이드 앱(Capacitor)
+```
+
+※ 면접 사이트 메뉴에서는 고입·대입·편입·대학원을 뺐다 (세움스피치학원은 취업 면접만).
+  페이지 파일(HighSchool, University, Transfer, Graduate)은 남겨 두었으니 다시 쓰려면 interviewConfig.js 의 ITV_NAV 에 메뉴만 되살리면 된다.
