@@ -39,13 +39,23 @@ export const NAV = [
     ],
   },
   {
-    label: "교육과정",
+    label: "스피치",
     href: "#",
     sub: [
-      { label: "모드 스피치", href: "#" },
+      { label: "직장인 스피치", href: "#" },
+      { label: "CEO·리더십 스피치", href: "#" },
       { label: "프레젠테이션", href: "#" },
-      { label: "발표불안", href: "#" },
-      { label: "모드 보이스", href: "#" },
+      { label: "발표불안 극복", href: "#" },
+      { label: "카메라 스피치", href: "#" },
+    ],
+  },
+  {
+    label: "보이스",
+    href: "#",
+    sub: [
+      { label: "보이스 기초", href: "#" },
+      { label: "보이스 심화", href: "#" },
+      { label: "사투리 교정", href: "#" },
       { label: "승무원 보이스", href: "#" },
     ],
   },
