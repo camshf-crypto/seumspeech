@@ -123,9 +123,9 @@ export default function Teachers() {
                   onClick={() => setSelected(t)}
                   className="overflow-hidden rounded-2xl bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
                 >
-                  <div className="h-64 w-full overflow-hidden bg-slate-100">
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-slate-100">
                     {t.image_url ? (
-                      <img src={t.image_url} alt={t.name} className="h-full w-full object-contain" />
+                      <img src={t.image_url} alt={t.name} className="h-full w-full object-cover object-top" />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-slate-300">사진 없음</div>
                     )}
@@ -159,7 +159,7 @@ export default function Teachers() {
               <div>
                 <div className="aspect-[3/4] w-full overflow-hidden rounded-xl bg-slate-100">
                   {selected.image_url ? (
-                    <img src={selected.image_url} alt={selected.name} className="h-full w-full object-contain" />
+                    <img src={selected.image_url} alt={selected.name} className="h-full w-full object-cover object-top" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-slate-300">사진 없음</div>
                   )}

@@ -13,10 +13,10 @@ export default function Branches() {
     <section className="bg-slate-50 py-20">
       <div className="mx-auto max-w-6xl px-6">
         <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-          전국 <span className="text-seum-blue">{BRANCHES.length}개 지점</span>에서 만나요
+          <span className="text-seum-blue">세움스피치</span>에서 만나요
         </h2>
 
-        <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+        <div className={`mx-auto grid gap-6 ${BRANCHES.length > 1 ? "max-w-3xl sm:grid-cols-2" : "max-w-xl"}`}>
           {BRANCHES.map((b, idx) => {
             // 콘텐츠 관리에서 올린 사진이 우선, 없을 때만 config.js 값을 쓴다
             const src = img(ROOM_SLOTS[idx], "") || b.img;
