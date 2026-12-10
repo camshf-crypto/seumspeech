@@ -21,7 +21,6 @@ export default function Reviews() {
   return (
     <div className="bg-white pt-16">
       <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <p className="text-sm font-medium text-slate-400">COMMUNITY</p>
         <h1 className="mt-2 text-3xl font-extrabold text-slate-800">수강후기</h1>
         <p className="mt-3 text-slate-500">생생한 수강 후기를 만나보세요.</p>
       </div>

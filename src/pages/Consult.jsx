@@ -52,7 +52,6 @@ export default function Consult() {
   return (
     <div className="bg-white pt-16">
       <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <p className="text-sm font-medium text-slate-400">COMMUNITY</p>
         <h1 className="mt-2 text-3xl font-extrabold text-slate-800">상담 신청</h1>
         <p className="mt-3 text-slate-500">궁금한 점을 남겨주시면 전문 상담사가 친절하게 안내해 드립니다.</p>
       </div>

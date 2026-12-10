@@ -29,7 +29,6 @@ export default function About() {
   return (
     <div className="bg-white pt-16">
       <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <p className="text-sm font-medium text-slate-400">ACADEMY</p>
         <h1 className="mt-2 text-3xl font-extrabold text-slate-800">아카데미 소개</h1>
       </div>
 

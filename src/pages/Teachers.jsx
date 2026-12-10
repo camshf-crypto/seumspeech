@@ -33,7 +33,6 @@ export default function Teachers() {
   return (
     <div className="bg-white pt-16">
       <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <p className="text-sm font-medium text-slate-400">ACADEMY</p>
         <h1 className="mt-2 text-3xl font-extrabold text-slate-800">강사 소개</h1>
       </div>
 
@@ -85,6 +84,22 @@ export default function Teachers() {
                   </li>
                 ))}
               </ul>
+              {principal.books?.length > 0 && (
+                <>
+                  <h3 className="mb-4 mt-8 flex items-center gap-2 text-lg font-bold text-slate-800">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-seum-blue text-xs font-bold text-white">책</span>
+                    저서
+                  </h3>
+                  <ul className="space-y-2">
+                    {principal.books.map((b, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
+                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-seum-blue" />
+                        『{b}』
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
           </div>
         </div>

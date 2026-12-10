@@ -18,7 +18,6 @@ export default function Notice() {
   return (
     <div className="bg-white pt-16">
       <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <p className="text-sm font-medium text-slate-400">COMMUNITY</p>
         <h1 className="mt-2 text-3xl font-extrabold text-slate-800">공지사항</h1>
         <p className="mt-3 text-slate-500">세움스피치의 새로운 소식을 확인하세요.</p>
       </div>
