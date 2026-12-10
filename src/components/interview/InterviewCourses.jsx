@@ -9,7 +9,6 @@ export default function InterviewCourses() {
     <section className="bg-slate-50 py-20">
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center">
-          <p className="text-sm font-bold tracking-widest text-seum-blue">COURSE</p>
           <h2 className="mt-2 text-2xl font-black text-seum-navy sm:text-3xl">면접 교육과정</h2>
           <p className="mt-3 text-sm text-slate-500 sm:text-base">
             토론·집단면접은 그룹반으로 실전감 있게, 세밀한 코칭은 1:1로.

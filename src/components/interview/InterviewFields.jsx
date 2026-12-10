@@ -5,7 +5,6 @@ export default function InterviewFields() {
     <section className="bg-white py-20">
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center">
-          <p className="text-sm font-bold tracking-widest text-seum-blue">INTERVIEW FIELD</p>
           <h2 className="mt-2 text-2xl font-black text-seum-navy sm:text-3xl">면접 분야</h2>
           <p className="mt-3 text-sm text-slate-500 sm:text-base">
             분야별 전문 코치가 합격까지 책임집니다.

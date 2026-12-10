@@ -12,7 +12,6 @@ export default function Branches() {
   return (
     <section className="bg-slate-50 py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="mb-2 text-center text-sm text-slate-400">SEUM SPEECH BRANCH</p>
         <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
           전국 <span className="text-seum-blue">{BRANCHES.length}개 지점</span>에서 만나요
         </h2>

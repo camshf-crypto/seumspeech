@@ -8,7 +8,6 @@ export default function InterviewReviews() {
     <section className="bg-seum-navy py-20">
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center text-white">
-          <p className="text-sm font-bold tracking-widest text-seum-blue">PASS REVIEW</p>
           <h2 className="mt-2 text-2xl font-black sm:text-3xl">합격으로 증명합니다</h2>
           <p className="mt-3 text-sm text-white/70 sm:text-base">
             세움면접 수강생들의 실제 최종 합격 결과입니다.

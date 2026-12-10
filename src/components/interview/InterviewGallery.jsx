@@ -25,7 +25,6 @@ export default function InterviewGallery() {
     <section className="bg-white py-20">
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center">
-          <p className="text-sm font-bold tracking-widest text-seum-blue">GALLERY</p>
           <h2 className="mt-2 text-2xl font-black text-seum-navy sm:text-3xl">교육 현장</h2>
         </div>
 
