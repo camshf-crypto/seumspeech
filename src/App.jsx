@@ -31,6 +31,7 @@ import About from "./pages/About";
 import Teachers from "./pages/Teachers";
 import LocationPage from "./pages/Location";
 import OneOnOne from "./pages/OneOnOne";
+import CoursePage from "./pages/CoursePage";
 import Corp from "./pages/Corp";
 import Reviews from "./pages/Reviews";
 import Consult from "./pages/Consult";
@@ -191,6 +192,7 @@ export default function App() {
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/location" element={<LocationPage />} />
           <Route path="/special/oneonone" element={<OneOnOne />} />
+          <Route path="/course/:slug" element={<CoursePage />} />
           <Route path="/corp" element={<Corp />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/consult" element={<Consult />} />
