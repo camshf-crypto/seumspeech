@@ -15,7 +15,8 @@ export function useApply(type) {
   const { user, role } = useAuth();
   const [modal, setModal] = useState(null);
   const apply = (item) => {
-    if (user && role === "student") window.location.href = checkoutUrl(type, item.name);
+    // 로그인돼 있으면 바로 신청 화면으로 (역할 정보가 아직 안 왔어도 이동 — 신청 화면에서 다시 확인)
+    if (user && (!role || role === "student")) window.location.href = checkoutUrl(type, item.name);
     else setModal(item);
   };
   const modalEl = modal && <ApplyModal item={modal} type={type} onClose={() => setModal(null)} />;

@@ -3,7 +3,7 @@ import { CONSULT, LINKS } from "../config";
 import { supabase } from "../lib/supabase";
 
 export default function Consult() {
-  const [form, setForm] = useState({ course: "", branch: "", name: "", tel: "", content: "", method: "전화상담", agree: false });
+  const [form, setForm] = useState({ course: new URLSearchParams(window.location.search).get("course") || "", branch: "", name: "", tel: "", content: "", method: "전화상담", agree: false });
   const [branches, setBranches] = useState([]);
   const [sending, setSending] = useState(false);
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));

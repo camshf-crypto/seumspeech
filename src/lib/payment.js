@@ -108,3 +108,66 @@ export async function markPaid(order, payInfo = {}) {
 
   return { success: true, order: updated };
 }
+// ===== 예약금(계좌이체) 신청 =====
+// 오프라인 수강신청은 카드 결제 대신 예약금을 계좌로 선납한다.
+// 주문을 '입금 대기(deposit_wait)'로 바꿔 두면, 원장이 관리자 화면에서 [입금 확인]을 누른다.
+export async function requestDeposit(order, { depositor, depositAmount }) {
+  const now = new Date().toISOString();
+  const { data, error } = await supabase
+    .from("orders")
+    .update({
+      status: "deposit_wait",
+      pay_method: "bank_deposit",
+      depositor,
+      deposit_amount: depositAmount,
+      updated_at: now,
+    })
+    .eq("id", order.id)
+    .select()
+    .single();
+  if (error) throw new Error("신청 저장 실패: " + error.message);
+
+  // 원장에게 알림 (실패해도 무시)
+  try {
+    supabase.functions.invoke("send-push", {
+      body: {
+        title: "세움스피치 새 수강신청 (예약금 입금 대기)",
+        body: `${order.course_title} — 입금자 ${depositor} · 예약금 ${depositAmount.toLocaleString()}원`,
+        url: "/admin",
+      },
+    });
+  } catch (e) { /* noop */ }
+
+  return data;
+}
+
+// 원장: 예약금 입금 확인 → 결제 완료(paid)로 바꾸고 매출(payments)에 예약금만 기록
+// 이후에는 기존 "수강신청 승인 대기" 목록에 나타나 승인하면 수강이 확정된다.
+export async function confirmDeposit(order) {
+  const now = new Date().toISOString();
+  const { error } = await supabase
+    .from("orders")
+    .update({ status: "paid", paid_at: now, updated_at: now })
+    .eq("id", order.id);
+  if (error) throw new Error("입금 확인 실패: " + error.message);
+
+  try {
+    await supabase.from("payments").insert({
+      student_id: order.student_id,
+      amount: order.deposit_amount ?? 0,
+      method: "transfer",
+      status: "paid",
+      paid_at: now,
+      order_id: order.id,
+    });
+  } catch (e) { /* noop */ }
+}
+
+// 원장: 입금 대기 신청 취소
+export async function cancelDeposit(order) {
+  const { error } = await supabase
+    .from("orders")
+    .update({ status: "cancelled", updated_at: new Date().toISOString() })
+    .eq("id", order.id);
+  if (error) throw new Error("취소 실패: " + error.message);
+}

@@ -7,8 +7,6 @@ const VISIT_PATHS = ["블로그", "홈페이지", "지인소개", "간판", "유
 // 1:1 항목은 실제 수업(courses) 이름과 똑같이 맞춰야 원장 화면에서 자동 연결된다
 // hint 는 학생이 잘못 고르지 않도록 붙이는 짧은 설명
 const ONE_DETAILS = [
-  { name: "대입면접", hint: "대학 수시·정시" },
-  { name: "고입면접", hint: "특목고·자사고" },
   { name: "편입면접", hint: "대학 편입" },
   { name: "공무원면접", hint: "국가직·지방직" },
   { name: "공기업면접", hint: "공기업·공공기관" },
@@ -74,12 +72,15 @@ export default function EnrollmentRequestForm({ onSubmitted }) {
       const { data, error } = await supabase
         .from("branches")
         .select("id, name")
-        .order("name");
+        .eq("show_on_site", true) // 홈페이지에 공개한 지점만 (지금은 마포본점)
+        .order("sort_order");
       if (error) {
         console.error("지점 조회 실패:", error);
         return;
       }
       setBranches(data ?? []);
+      // 지점이 하나뿐이면 자동 선택
+      if ((data ?? []).length === 1) setBranchId(data[0].id);
       // 넘어온 지점 이름으로 미리 선택 ("서울 마곡점" ↔ "마곡점"처럼 표기가 달라도 맞춘다)
       if (preset.branch) {
         const key = preset.branch.replace(/서울|인천|점|\s/g, "");
@@ -301,6 +302,9 @@ export default function EnrollmentRequestForm({ onSubmitted }) {
           <label className="mb-1 block text-sm font-medium text-slate-600">
             희망 지점 <span className="text-red-500">*</span>
           </label>
+          {branches.length === 1 ? (
+            <div className="w-full border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-slate-700">{branches[0].name}</div>
+          ) : (
           <select
             value={branchId}
             onChange={(e) => setBranchId(e.target.value)}
@@ -313,7 +317,8 @@ export default function EnrollmentRequestForm({ onSubmitted }) {
               <option key={b.id} value={b.id}>{b.name}</option>
             ))}
           </select>
-          {!branchId && (
+          )}
+          {!branchId && branches.length !== 1 && (
             <p className="mt-1 text-xs text-red-500">다니실 지점을 선택해주세요.</p>
           )}
         </div>

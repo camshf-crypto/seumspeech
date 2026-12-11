@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { confirmDeposit, cancelDeposit } from "../../lib/payment";
+import { DEPOSIT } from "../../config";
 
 // 결제된 수강신청 승인 (결제/환불 탭에 삽입)
 // 결제 완료(paid) & 아직 수강 미확정(enrollment_id 없음) 건을 승인 → enrollment 생성
 export default function EnrollApprovals({ branchId }) {
   const [orders, setOrders] = useState([]);
+  const [waits, setWaits] = useState([]); // 예약금 입금 대기
   const [loading, setLoading] = useState(true);
   const [target, setTarget] = useState(null); // 승인 모달 대상 order + student
   const [sessions, setSessions] = useState(0);
   const [teacherId, setTeacherId] = useState("");
   const [teachers, setTeachers] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [courseId, setCourseId] = useState("");
   const [approving, setApproving] = useState(false);
 
   const load = async () => {
@@ -25,8 +30,21 @@ export default function EnrollApprovals({ branchId }) {
     const { data } = await q;
     setOrders(data ?? []);
 
+    // 예약금 입금 대기 (계좌이체 선납 — 원장이 통장 확인 후 [입금 확인])
+    let w = supabase
+      .from("orders")
+      .select("*, student:student_id(id, name, email, phone)")
+      .eq("status", "deposit_wait")
+      .order("created_at", { ascending: false });
+    if (branchId) w = w.eq("branch_id", branchId);
+    const { data: wd } = await w;
+    setWaits(wd ?? []);
+
     const { data: tc } = await supabase.from("profiles").select("id, name").eq("role", "teacher");
     setTeachers(tc ?? []);
+    // 홈페이지 수강신청은 수업이 정해지지 않은 채 들어오므로 승인할 때 실제 수업을 고른다
+    const { data: cs } = await supabase.from("courses").select("id, title, type").eq("active", true).order("title");
+    setCourses(cs ?? []);
     setLoading(false);
   };
 
@@ -43,12 +61,14 @@ export default function EnrollApprovals({ branchId }) {
 
   const openApprove = (o) => {
     setTarget(o);
+    setCourseId(o.course_id ?? "");
     setSessions(o.sessions ?? 6);
     setTeacherId("");
   };
 
   const approve = async () => {
     if (!target) return;
+    if (!courseId) return alert("등록할 수업을 선택해 주세요.");
     setApproving(true);
     const now = new Date().toISOString();
 
@@ -58,7 +78,7 @@ export default function EnrollApprovals({ branchId }) {
       .from("enrollments")
       .insert({
         student_id: target.student_id,
-        course_id: target.course_id,
+        course_id: courseId,
         teacher_id: teacherId || null,
         total_sessions: total,
         remaining_sessions: total,
@@ -71,7 +91,7 @@ export default function EnrollApprovals({ branchId }) {
     // 2) order에 enrollment 연결 (승인 완료 표시)
     const { error: updErr } = await supabase
       .from("orders")
-      .update({ enrollment_id: enr.id, updated_at: now })
+      .update({ enrollment_id: enr.id, course_id: courseId, updated_at: now })
       .eq("id", target.id);
     if (updErr) { setApproving(false); return alert("주문 갱신 실패: " + updErr.message); }
 
@@ -95,7 +115,49 @@ export default function EnrollApprovals({ branchId }) {
     return `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   };
 
+  const onConfirm = async (o) => {
+    if (!window.confirm(`${o.depositor ?? o.student?.name} 님 예약금 ${(o.deposit_amount ?? 0).toLocaleString()}원 입금을 확인했나요?`)) return;
+    try { await confirmDeposit(o); load(); } catch (e) { alert(e.message); }
+  };
+  const onCancel = async (o) => {
+    if (!window.confirm(`${o.student?.name ?? "학생"} 님 신청을 취소할까요?`)) return;
+    try { await cancelDeposit(o); load(); } catch (e) { alert(e.message); }
+  };
+  // 입금 기한 지남?
+  const overdue = (o) => o.created_at && Date.now() - new Date(o.created_at).getTime() > DEPOSIT.hours * 3600 * 1000;
+
   return (
+    <>
+    {waits.length > 0 && (
+      <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/40 p-4 md:p-6">
+        <div className="mb-3 flex items-center justify-between">
+          <h3 className="font-bold text-seum-navy">예약금 입금 대기</h3>
+          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-700">{waits.length}건</span>
+        </div>
+        <p className="mb-3 text-xs text-slate-500">통장에서 입금을 확인한 뒤 [입금 확인]을 누르면 아래 '승인 대기'로 넘어가요.</p>
+        <div className="space-y-2">
+          {waits.map((o) => (
+            <div key={o.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
+              <div className="min-w-0">
+                <p className="font-bold text-seum-navy">
+                  {o.student?.name ?? "학생"}
+                  <span className="ml-2 text-sm font-normal text-slate-500">{o.course_title}</span>
+                </p>
+                <p className="text-xs text-slate-500">
+                  입금자 <b className="text-slate-700">{o.depositor ?? "-"}</b> · 예약금 {(o.deposit_amount ?? 0).toLocaleString()}원 · 신청 {fmtDate(o.created_at)}
+                  {o.student?.phone ? ` · ${o.student.phone}` : ""}
+                  {overdue(o) && <span className="ml-1 font-bold text-red-500">· 기한 지남</span>}
+                </p>
+              </div>
+              <div className="flex flex-shrink-0 gap-1.5">
+                <button onClick={() => onCancel(o)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-50">취소</button>
+                <button onClick={() => onConfirm(o)} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-bold text-white hover:bg-emerald-700">입금 확인</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
     <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 md:p-6">
       <div className="mb-3 flex items-center justify-between">
         <h3 className="font-bold text-seum-navy">수강신청 승인 대기</h3>
@@ -120,7 +182,9 @@ export default function EnrollApprovals({ branchId }) {
                   <span className="ml-2 text-sm font-normal text-slate-500">{o.course_title}</span>
                 </p>
                 <p className="text-xs text-slate-400">
-                  {o.amount?.toLocaleString()}원 · 결제 {fmtDate(o.paid_at)}
+                  {o.pay_method === "bank_deposit"
+                    ? `수강료 ${o.amount?.toLocaleString()}원 · 예약금 ${(o.deposit_amount ?? 0).toLocaleString()}원 입금 확인 ${fmtDate(o.paid_at)}`
+                    : `${o.amount?.toLocaleString()}원 · 결제 ${fmtDate(o.paid_at)}`}
                   {o.student?.phone ? ` · ${o.student.phone}` : ""}
                 </p>
               </div>
@@ -149,6 +213,18 @@ export default function EnrollApprovals({ branchId }) {
             </div>
 
             <div className="mb-3">
+              <label className="mb-1 block text-xs font-medium text-slate-500">등록할 수업 <span className="text-red-500">*</span></label>
+              <select value={courseId} onChange={(e) => setCourseId(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue">
+                <option value="">수업 선택...</option>
+                {courses.map((c) => (
+                  <option key={c.id} value={c.id}>{c.type === "group" ? "[단체반] " : "[1:1] "}{c.title}</option>
+                ))}
+              </select>
+              <p className="mt-1 text-[11px] text-slate-400">신청 내용: {target.course_title}</p>
+            </div>
+
+            <div className="mb-3">
               <label className="mb-1 block text-xs font-medium text-slate-500">등록 회차</label>
               <input type="number" value={sessions} onChange={(e) => setSessions(Number(e.target.value))}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue" />
@@ -172,5 +248,6 @@ export default function EnrollApprovals({ branchId }) {
         </div>
       )}
     </div>
+    </>
   );
 }
