@@ -10,8 +10,12 @@ export default function Consult() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase.from("branches").select("id, name").order("sort_order");
-      setBranches(data ?? []);
+      // 상담 신청에는 홈페이지에 공개한 지점만 (branches.show_on_site = true)
+      const { data } = await supabase.from("branches").select("id, name").eq("show_on_site", true).order("sort_order");
+      const list = data ?? [];
+      setBranches(list);
+      // 지점이 하나뿐이면 자동으로 골라 둔다 (선택 칸은 숨김)
+      if (list.length === 1) setForm((f) => ({ ...f, branch: list[0].id }));
     })();
   }, []);
 
@@ -40,7 +44,7 @@ export default function Consult() {
     }
 
     alert("상담 신청이 접수되었습니다.\n빠른 시일 내에 연락드리겠습니다. 감사합니다!");
-    setForm({ course: "", branch: "", name: "", tel: "", content: "", method: "전화상담", agree: false });
+    setForm({ course: "", branch: branches.length === 1 ? branches[0].id : "", name: "", tel: "", content: "", method: "전화상담", agree: false });
   };
 
   const kakao = () => CONSULT.kakao && (window.location.href = CONSULT.kakao);
@@ -70,6 +74,7 @@ export default function Consult() {
                 </select>
               </div>
 
+              {branches.length > 1 && (
               <div>
                 <label className="mb-2 block text-sm font-bold text-slate-700">
                   희망 지점 <span className="text-red-500">*</span>
@@ -89,6 +94,7 @@ export default function Consult() {
                   ))}
                 </div>
               </div>
+              )}
 
               <div>
                 <label className="mb-2 block text-sm font-bold text-slate-700">
