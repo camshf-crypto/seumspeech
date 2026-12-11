@@ -57,7 +57,7 @@ export default function EnrollModal({ open, onClose, course, user, onLoginReques
               <span className="text-xs text-slate-400">주문번호 {done.order_no}</span>
             </p>
             <button onClick={() => { setDone(null); onClose?.(); }}
-              className="w-full rounded-lg bg-seum-blue py-2.5 text-sm font-bold text-white hover:bg-[#2a63c4]">
+              className="w-full rounded-lg bg-gold py-2.5 text-sm font-bold text-seum-navy hover:bg-[#d4bf96]">
               확인
             </button>
           </div>
@@ -69,7 +69,7 @@ export default function EnrollModal({ open, onClose, course, user, onLoginReques
             </div>
 
             {/* 과정 정보 */}
-            <div className="mb-4 rounded-xl bg-slate-50 p-4">
+            <div className="mb-4 rounded-xl bg-ivory p-4">
               <p className="font-bold text-seum-navy">{course.title}</p>
               {course.start_date && (
                 <p className="mt-1 text-xs text-slate-500">개강 {course.start_date}</p>
@@ -79,7 +79,7 @@ export default function EnrollModal({ open, onClose, course, user, onLoginReques
               )}
               <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-3">
                 <span className="text-sm text-slate-500">결제 금액</span>
-                <span className="text-lg font-bold text-seum-blue">{amount.toLocaleString()}원</span>
+                <span className="text-lg font-bold text-gold-dark">{amount.toLocaleString()}원</span>
               </div>
             </div>
 
@@ -91,7 +91,7 @@ export default function EnrollModal({ open, onClose, course, user, onLoginReques
             )}
 
             <button onClick={handlePay} disabled={processing}
-              className="w-full rounded-lg bg-seum-blue py-3 text-sm font-bold text-white hover:bg-[#2a63c4] disabled:opacity-60">
+              className="w-full rounded-lg bg-gold py-3 text-sm font-bold text-seum-navy hover:bg-[#d4bf96] disabled:opacity-60">
               {processing ? "처리 중..." : loggedIn ? `${amount.toLocaleString()}원 결제하기` : "로그인하고 신청하기"}
             </button>
             <p className="mt-2 text-center text-[11px] text-slate-400">

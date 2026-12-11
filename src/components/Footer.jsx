@@ -13,7 +13,7 @@ const BIZ = {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1a1f2e] py-10 text-white/60">
+    <footer className="bg-deep py-10 pb-24 text-[#b8c6d8] md:pb-10">
       <div className="mx-auto max-w-6xl px-6 text-xs leading-relaxed">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link to="/terms" className="font-semibold text-white/80 hover:text-white">
@@ -29,7 +29,7 @@ export default function Footer() {
           </Link>
         </div>
 
-        <div className="mt-5 space-y-1 border-t border-white/10 pt-5">
+        <div className="mt-5 space-y-1 border-t border-gold/20 pt-5">
           <p>{BIZ.company} | 대표 {BIZ.ceo} | 사업자등록번호 {BIZ.bizNo}</p>
           <p>통신판매업신고번호 {BIZ.mailOrderNo} | 개인정보보호책임자 {BIZ.privacyOfficer}</p>
           <p>{BIZ.address}</p>

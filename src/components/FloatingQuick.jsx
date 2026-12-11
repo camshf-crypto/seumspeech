@@ -31,7 +31,7 @@ export default function FloatingQuick() {
             {/* 수강신청 (강조) */}
             <button
               onClick={() => go(LINKS.enroll)}
-              className="flex flex-col items-center justify-center gap-1 bg-seum-blue py-2.5 text-white hover:bg-[#2a63c4] md:gap-2 md:py-5"
+              className="flex flex-col items-center justify-center gap-1 bg-gold py-2.5 text-seum-navy hover:bg-[#d4bf96] md:gap-2 md:py-5"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5 md:h-7 md:w-7" fill="none">
                 <path d="M5 4h11l3 3v13H5z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
@@ -43,9 +43,9 @@ export default function FloatingQuick() {
             {/* 전화 (번호 누르면 전화 걸기) */}
             <button
               onClick={() => go(`tel:${LINKS.tel}`)}
-              className="flex flex-col items-center justify-center gap-0.5 border-t border-slate-200 py-2.5 hover:bg-slate-50 md:gap-1 md:py-5"
+              className="flex flex-col items-center justify-center gap-0.5 border-t border-slate-200 py-2.5 hover:bg-ivory md:gap-1 md:py-5"
             >
-              <Ico.phone className="h-5 w-5 text-seum-blue md:h-7 md:w-7" />
+              <Ico.phone className="h-5 w-5 text-gold-dark md:h-7 md:w-7" />
               {/* 모바일에서는 '상담전화' 글자와 번호를 숨기고 아이콘만 (탭하면 전화 걸림) */}
               <span className="hidden text-[11px] text-slate-500 md:block">상담전화</span>
               <span className="hidden text-center text-[18px] font-bold leading-snug text-seum-navy md:block">
@@ -76,9 +76,9 @@ export default function FloatingQuick() {
             {/* 상담 및 문의 (클릭 시 /consult 이동) */}
             <button
               onClick={() => go("/consult")}
-              className="flex flex-col items-center justify-center gap-1 border-t border-slate-200 py-2.5 hover:bg-slate-50 md:gap-2 md:py-5"
+              className="flex flex-col items-center justify-center gap-1 border-t border-slate-200 py-2.5 hover:bg-ivory md:gap-2 md:py-5"
             >
-              <Ico.chat className="h-5 w-5 text-seum-blue md:h-7 md:w-7" />
+              <Ico.chat className="h-5 w-5 text-gold-dark md:h-7 md:w-7" />
               <span className="hidden text-[12px] font-medium md:block">상담 및 문의</span>
               <span className="text-[9px] font-medium md:hidden">문의</span>
             </button>
@@ -87,9 +87,9 @@ export default function FloatingQuick() {
           <button
             onClick={() => setOpen(true)}
             aria-label="상담 메뉴 열기"
-            className="flex h-11 w-11 flex-col items-center justify-center rounded-l-full border border-r-0 border-slate-200 bg-white text-seum-navy shadow-xl hover:bg-slate-50 md:h-12 md:w-12"
+            className="flex h-11 w-11 flex-col items-center justify-center rounded-l-full border border-r-0 border-slate-200 bg-white text-seum-navy shadow-xl hover:bg-ivory md:h-12 md:w-12"
           >
-            <Ico.chat className="h-5 w-5 text-seum-blue" />
+            <Ico.chat className="h-5 w-5 text-gold-dark" />
           </button>
         )}
       </div>

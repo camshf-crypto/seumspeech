@@ -1,12 +1,13 @@
+import { PageHero, Section, Title, Pillars, CtaBand, n2 } from "../components/v9";
 import { useEffect, useState } from "react";
 import { ABOUT } from "../config";
 import { supabase } from "../lib/supabase";
 
-const ICONS = [
-  (p) => (<svg viewBox="0 0 24 24" fill="none" {...p}><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" strokeWidth="1.6" /><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>),
-  (p) => (<svg viewBox="0 0 24 24" fill="none" {...p}><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.6" /><path d="M5 20a7 7 0 0114 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>),
-  (p) => (<svg viewBox="0 0 24 24" fill="none" {...p}><circle cx="7" cy="8" r="2.5" stroke="currentColor" strokeWidth="1.6" /><circle cx="17" cy="8" r="2.5" stroke="currentColor" strokeWidth="1.6" /><path d="M2.5 19a4.5 4.5 0 019 0M12.5 19a4.5 4.5 0 019 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>),
-  (p) => (<svg viewBox="0 0 24 24" fill="none" {...p}><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" strokeWidth="1.6" /><path d="M8 12.5l2.5 2.5L16 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>),
+// 말하기를 이루는 세 가지 힘
+const POWERS = [
+  { k: "01 · 논리", title: "논리", q: "무엇을 말할 것인가", desc: "핵심 파악 · 사고 구조화 · 설득" },
+  { k: "02 · 음성", title: "음성", q: "어떻게 들리는가", desc: "호흡 · 발성 · 강조 · 전달력" },
+  { k: "03 · 비언어", title: "비언어", q: "어떻게 보이는가", desc: "시선 · 표정 · 자세 · 제스처" },
 ];
 
 export default function About() {
@@ -27,73 +28,75 @@ export default function About() {
   }, []);
 
   return (
-    <div className="bg-white pt-16">
-      <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-800">아카데미 소개</h1>
-      </div>
+    <div className="bg-white">
+      <PageHero compact kicker="대표원장 인사말" title={ABOUT.motto} sub={ABOUT.mottoKo} />
 
-      <section className="py-20">
-        <div className="mx-auto grid max-w-5xl items-start gap-12 px-6 md:grid-cols-2">
-          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-white md:sticky md:top-40">
+      {/* 인사말 */}
+      <section className="py-14 md:py-20">
+        <div className="mx-auto grid max-w-5xl items-start gap-10 px-6 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
+          <div className="bg-ivory p-5 md:sticky md:top-40">
             <img
               src={principalImg || ABOUT.principalImg}
               alt="세움스피치 원장 김지윤"
-              className="block h-auto w-full object-contain"
+              className="mx-auto block h-auto w-full max-w-[320px] object-contain"
             />
           </div>
           <div>
-            <h2 className="text-3xl font-extrabold tracking-[0.15em] text-slate-800">{ABOUT.motto}</h2>
-            <p className="mt-2 text-sm font-medium tracking-widest text-slate-400">{ABOUT.mottoKo}</p>
-            <p className="mb-8 mt-5 border-l-4 border-seum-blue pl-4 text-[17px] font-semibold leading-relaxed text-seum-navy">
+            <span className="mb-5 block h-px w-12 bg-gold" />
+            <p className="text-[20px] font-bold leading-relaxed text-seum-navy md:text-[22px]">
               {ABOUT.mottoMeaning[0]}
               <br />
               {ABOUT.mottoMeaning[1]}
             </p>
-            <div className="space-y-4 text-[15px] leading-relaxed text-slate-600">
+            <div className="mt-8 space-y-4 text-[15px] leading-[1.9] text-[#526071]">
               {ABOUT.greeting.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <p className="mt-8 text-lg font-bold text-seum-navy">{ABOUT.closing}</p>
-            <p className="mt-2 text-sm font-semibold text-slate-500">{ABOUT.sign}</p>
+            <div className="mt-10 border-t border-[#ddd] pt-5 text-seum-navy">
+              <p className="text-lg font-bold">{ABOUT.closing}</p>
+              <p className="mt-1 text-sm font-semibold text-[#687282]">{ABOUT.sign}</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-seum-navy py-24 text-center">
-        <div className="mx-auto max-w-3xl px-6 text-white">
-          <p className="text-xl font-medium leading-relaxed md:text-2xl">
-            “말을 잘 못해서 고민이신가요?<br />
-            스피치가 어려운 게 아니라<br />
-            그동안 스피치를 제대로 배울 기회가 없었던 것입니다.”
-          </p>
-          <p className="mt-6 text-sm text-sky-200">- 세움스피치 -</p>
+      {/* 교육 철학 */}
+      <Section tone="ivory">
+        <Title title="말하기에도 체질이 있습니다." sub="같은 말하기 문제라도 원인이 다르면 교정 방법도 달라야 합니다." />
+        <div className="mx-auto max-w-2xl border border-[#e5e2da] bg-white p-8 text-center">
+          <h3 className="text-2xl font-bold text-seum-navy">진단이 먼저다. 훈련은 그다음이다.</h3>
+          <p className="mt-3 text-[#687282]">개인의 말하기 습관을 이해하고 필요한 훈련을 설계합니다.</p>
         </div>
-      </section>
+      </Section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="text-center text-2xl font-bold text-slate-800 md:text-3xl">
-            세움스피치가 드리는 <span className="text-seum-blue">약속</span>
-          </h2>
-          <p className="mb-14 mt-3 text-center text-slate-500">{ABOUT.promisesSub}</p>
-          <div className="divide-y divide-slate-100">
-            {ABOUT.promises.map((p, i) => {
-              return (
-                <div key={i} className="flex items-start gap-6 py-8">
-                  <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-slate-50 text-xl font-extrabold text-seum-blue">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <div>
-                    <h3 className="mb-2 text-lg font-bold text-slate-800">{p.title}</h3>
-                    <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+      {/* 세 가지 힘 */}
+      <Section tone="navy">
+        <Title dark title="말하기를 이루는 세 가지 힘." sub="생각부터 목소리, 몸의 표현까지 통합적으로 훈련합니다." />
+        <Pillars items={POWERS} />
+      </Section>
+
+      {/* 다섯 가지 약속 */}
+      <Section>
+        <Title title="세움스피치가 드리는 다섯 가지 약속." sub={ABOUT.promisesSub} />
+        <div className="mx-auto max-w-4xl">
+          {ABOUT.promises.map((p, i) => (
+            <div key={i} className="grid grid-cols-[44px_1fr] gap-3 border-t border-[#ddd] py-6 md:grid-cols-[72px_1fr] md:gap-5 md:py-7">
+              <span className="text-xl font-bold text-gold-dark md:text-[25px]">{n2(i)}</span>
+              <div>
+                <h3 className="text-lg font-bold text-ink md:text-xl">{p.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[#687282]">{p.desc}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      <CtaBand
+        title="당신의 실력이 말 때문에 가려지지 않도록."
+        sub="30분 말하기 체질진단 · 김지윤 대표원장 1:1 · 250,000원"
+        buttons={[{ label: "말하기 체질진단 보기", to: "/diagnosis" }, { label: "상담 신청", to: "/consult" }]}
+      />
     </div>
   );
 }

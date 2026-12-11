@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { PageHero } from "../../components/v9";
 import { ITV_HIGH } from "../../interviewConfig";
 import { useSiteImage } from "../../lib/useSiteImage";
 
@@ -100,35 +101,12 @@ export default function HighSchool() {
       `}</style>
 
       {/* ───── 히어로 ───── */}
-      <section className="relative flex min-h-[420px] items-center justify-center overflow-hidden bg-gradient-to-br from-seum-navy via-[#22356e] to-seum-blue">
-        <div className="absolute inset-0 bg-seum-navy/30" />
-        <div className="relative z-10 mx-auto max-w-4xl px-6 pb-20 pt-28 text-center text-white md:pt-32">
-          <span className="mb-5 inline-block rounded-full bg-seum-blue/90 px-4 py-1.5 text-sm font-bold tracking-wide">
-            {ITV_HIGH.hero.badge}
-          </span>
-          <h1 className="text-3xl font-black sm:text-4xl md:text-5xl">{ITV_HIGH.hero.title}</h1>
-          <p className="mt-3 text-xl font-bold text-seum-blue sm:text-2xl">
-            <span className="text-white">{ITV_HIGH.hero.slogan}</span>
-          </p>
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            {ITV_HIGH.hero.desc}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={() => go("/consult")}
-              className="rounded-xl bg-white px-7 py-3.5 text-base font-bold text-seum-navy shadow-lg transition hover:bg-slate-100"
-            >
-              무료 상담 신청
-            </button>
-            <button
-              onClick={() => go("/interview")}
-              className="rounded-xl border border-white/40 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
-            >
-              면접 홈으로 →
-            </button>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        kicker={ITV_HIGH.hero.badge}
+        title={ITV_HIGH.hero.title}
+        sub={[ITV_HIGH.hero.slogan, ITV_HIGH.hero.desc].filter(Boolean).join("\n")}
+        buttons={[{ label: "무료 상담 신청", to: "/consult" }, { label: "면접 홈으로", to: "/interview" }]}
+      />
 
       {/* ───── 핵심 차별점 4가지 ───── */}
       <section className="bg-white py-20">
@@ -142,7 +120,7 @@ export default function HighSchool() {
             {ITV_HIGH.strengths.map((s, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-slate-100 bg-slate-50 p-7 transition hover:border-seum-blue hover:bg-white hover:shadow-lg"
+                className="rounded-2xl border border-slate-100 bg-ivory p-7 transition hover:border-gold hover:bg-white hover:shadow-lg"
               >
                 <span className="inline-block rounded-md bg-seum-navy px-3 py-1 text-[11px] font-bold tracking-wide text-white">
                   {s.tag}
@@ -156,11 +134,11 @@ export default function HighSchool() {
       </section>
 
       {/* ───── 합격자 명단 (300명 흐름) ───── */}
-      <section className="bg-[#0f1629] py-20">
+      <section className="bg-deep py-20">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center text-white">
-            <p className="text-sm font-bold tracking-widest text-red-500">합격의 신화를 세우다!!</p>
-            <h2 className="mt-3 text-4xl font-black text-red-500 sm:text-6xl">
+            <p className="text-sm font-bold tracking-widest text-gold">합격의 신화를 세우다!!</p>
+            <h2 className="mt-3 text-4xl font-black text-gold sm:text-6xl">
               {ITV_HIGH.passCount}명 합격
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-white/60 sm:text-base">
@@ -195,7 +173,7 @@ export default function HighSchool() {
                 key={i}
                 className="flex items-center gap-3 rounded-xl bg-white/10 p-5 ring-1 ring-white/15"
               >
-                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-seum-blue text-sm font-bold text-white">
+                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gold text-sm font-bold text-seum-navy">
                   {i + 1}
                 </span>
                 <span className="text-sm font-semibold text-white">{f}</span>
@@ -215,9 +193,9 @@ export default function HighSchool() {
             {ITV_HIGH.targets.map((t, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 p-5"
+                className="flex items-start gap-3 rounded-xl border border-slate-100 bg-ivory p-5"
               >
-                <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-seum-blue/10 text-xs font-bold text-seum-blue">
+                <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gold/10 text-xs font-bold text-gold-dark">
                   ✓
                 </span>
                 <span className="text-sm leading-relaxed text-slate-700">{t}</span>
@@ -228,7 +206,7 @@ export default function HighSchool() {
       </section>
 
       {/* ───── 시스템 5단계 ───── */}
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
             <h2 className="text-2xl font-black text-seum-navy sm:text-3xl">합격을 만드는 5단계 시스템</h2>
@@ -260,15 +238,15 @@ export default function HighSchool() {
           </div>
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {ITV_HIGH.curriculum.map((c, i) => (
-              <div key={i} className="rounded-2xl border border-slate-100 bg-slate-50 p-6">
+              <div key={i} className="rounded-2xl border border-slate-100 bg-ivory p-6">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-seum-blue px-2.5 py-1 text-xs font-bold text-white">{c.no}</span>
+                  <span className="rounded-md bg-gold px-2.5 py-1 text-xs font-bold text-seum-navy">{c.no}</span>
                   <h3 className="text-base font-extrabold text-seum-navy">{c.title}</h3>
                 </div>
                 <ul className="mt-3 space-y-1.5">
                   {c.points.map((p, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm text-slate-600">
-                      <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-seum-blue" />
+                      <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-gold" />
                       {p}
                     </li>
                   ))}
@@ -280,7 +258,7 @@ export default function HighSchool() {
       </section>
 
       {/* ───── 수업 현장 사진 (어드민 관리) ───── */}
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-5xl px-6">
           <div className="text-center">
             <h2 className="text-2xl font-black text-seum-navy sm:text-3xl">생생한 수업 현장</h2>
@@ -306,7 +284,7 @@ export default function HighSchool() {
             {ITV_HIGH.effects.map((e, i) => (
               <div
                 key={i}
-                className="flex items-center gap-4 rounded-xl border border-slate-100 bg-slate-50 p-5"
+                className="flex items-center gap-4 rounded-xl border border-slate-100 bg-ivory p-5"
               >
                 <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-seum-navy text-sm font-black text-white">
                   {String(i + 1).padStart(2, "0")}
@@ -327,7 +305,7 @@ export default function HighSchool() {
           </p>
           <button
             onClick={() => go("/consult")}
-            className="mt-8 rounded-xl bg-white px-8 py-4 text-base font-bold text-seum-navy shadow-lg transition hover:bg-slate-100"
+            className="mt-8 rounded-xl bg-gold px-8 py-4 text-base font-bold text-seum-navy transition hover:bg-[#d4bf96]"
           >
             무료 상담 신청하기
           </button>

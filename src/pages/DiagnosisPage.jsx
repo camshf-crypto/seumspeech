@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { PageHero, Title, Faq, Note } from "../components/v9";
 
 /**
  * 시그니처 - 30분 말하기 체질진단 (/diagnosis)
@@ -152,20 +153,11 @@ const RESERVE = "/consult?course=" + encodeURIComponent("말하기 체질진단"
 const n2 = (i) => String(i + 1).padStart(2, "0");
 const Lines = ({ text }) => <span className="whitespace-pre-line">{text}</span>;
 
-function Title({ title, sub, dark, left }) {
-  return (
-    <div className={`mb-12 ${left ? "" : "text-center"}`}>
-      <h2 className={`text-2xl font-bold leading-snug md:text-3xl ${dark ? "text-white" : "text-slate-800"}`}><Lines text={title} /></h2>
-      {sub && <p className={`mt-4 leading-relaxed ${left ? "" : "mx-auto max-w-2xl"} ${dark ? "text-white/70" : "text-slate-500"}`}><Lines text={sub} /></p>}
-    </div>
-  );
-}
-
 const ReserveBtn = ({ light, children = "체질진단 예약하기" }) => (
   <Link
     to={RESERVE}
     className={`group inline-flex items-center gap-3 px-7 py-4 font-semibold transition ${
-      light ? "bg-white text-seum-navy hover:bg-slate-100" : "bg-seum-blue text-white hover:bg-[#2a63c4]"
+      "border border-gold bg-gold font-bold text-seum-navy hover:bg-[#d4bf96]"
     }`}
   >
     {children} <span className="transition group-hover:translate-x-1">→</span>
@@ -173,7 +165,7 @@ const ReserveBtn = ({ light, children = "체질진단 예약하기" }) => (
 );
 
 const Check = () => (
-  <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 flex-shrink-0 text-seum-blue" fill="none">
+  <svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 flex-shrink-0 text-gold-dark" fill="none">
     <path d="M5 10.5l3.2 3L15 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -189,47 +181,37 @@ export default function DiagnosisPage() {
   const total = D.session.items.reduce((s, x) => s + x.min, 0);
 
   return (
-    <div className="bg-white pt-16">
+    <div className="bg-white">
       {/* ── 첫 화면 ── */}
-      <section className="bg-seum-navy text-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1.4fr_1fr] md:items-center md:py-28">
-          <div>
-            <p className="mb-5 text-sm font-semibold text-sky-300">세움 시그니처 · 1:1 프라이빗</p>
-            <h1 className="text-3xl font-extrabold leading-tight md:text-5xl"><Lines text={D.hero.title} /></h1>
-            <p className="mt-6 leading-relaxed text-white/75"><Lines text={D.hero.sub} /></p>
-            <p className="mt-8 text-lg font-bold">{D.hero.badge}</p>
-            <p className="mt-1 text-sm text-white/70">{D.hero.by} · {D.price}</p>
-            <div className="mt-8"><ReserveBtn /></div>
-          </div>
-          <div className="border border-white/20">
-            {D.hero.steps.map((s, i) => (
-              <div key={s} className={`flex items-center gap-5 px-7 py-6 ${i ? "border-t border-white/20" : ""}`}>
-                <span className="text-sm font-extrabold text-sky-300">{n2(i)}</span>
-                <span className="text-xl font-bold">{s}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PageHero
+        kicker="세움 시그니처 · 1:1 프라이빗"
+        title={D.hero.title}
+        sub={D.hero.sub}
+        points={D.hero.steps.map((t, i) => ({ k: String(i + 1).padStart(2, "0"), t }))}
+        buttons={[{ label: "체질진단 예약하기", to: RESERVE }, { label: "가격·예약 안내", to: "#price" }]}
+      >
+        <p className="mt-8 text-lg font-bold">{D.hero.badge}</p>
+        <p className="mt-1 text-sm text-slate-300">{D.hero.by} · {D.price}</p>
+      </PageHero>
 
       {/* ── 페이지 안 바로가기 ── */}
       <nav className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl justify-center gap-8 px-6 py-4 text-sm font-semibold text-slate-600">
           {SUBNAV.map(([h, l]) => (
-            <a key={h} href={h} className="hover:text-seum-blue">{l}</a>
+            <a key={h} href={h} className="hover:text-gold-dark">{l}</a>
           ))}
         </div>
       </nav>
 
       {/* ── 목표 ── */}
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-5xl px-6">
           <Title title={D.goals.title} />
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {D.goals.items.map((g, i) => (
               <div key={g.t} className="border border-slate-200 bg-white p-6">
-                <span className="text-sm font-extrabold text-seum-blue">{n2(i)}</span>
-                <h3 className="mt-2 text-lg font-bold text-slate-800">{g.t}</h3>
+                <span className="text-sm font-extrabold text-gold-dark">{n2(i)}</span>
+                <h3 className="mt-2 text-lg font-bold text-ink">{g.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500">{g.d}</p>
               </div>
             ))}
@@ -257,9 +239,9 @@ export default function DiagnosisPage() {
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {D.causes.items.map((c) => (
               <div key={c.cause} className="text-center">
-                <div className="border border-slate-200 bg-slate-50 px-3 py-4 text-sm font-semibold text-slate-700">{c.cause}</div>
-                <div className="py-2 text-slate-400">↓</div>
-                <div className="bg-seum-blue px-3 py-4 text-sm font-bold text-white">{c.fix}</div>
+                <div className="border border-gold bg-ivory px-3 py-4 text-sm font-semibold text-seum-navy">{c.cause}</div>
+                <div className="py-2 text-gold-dark">↓</div>
+                <div className="bg-seum-navy px-3 py-4 text-sm font-bold text-white">{c.fix}</div>
               </div>
             ))}
           </div>
@@ -269,14 +251,14 @@ export default function DiagnosisPage() {
       </section>
 
       {/* ── 말하기 유형 ── */}
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-5xl px-6">
           <Title title={D.types.title} sub={D.types.sub} />
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             {D.types.items.map((t, i) => (
               <div key={t.t} className="border border-slate-200 bg-white p-6">
-                <span className="text-sm font-extrabold text-seum-blue">{n2(i)}</span>
-                <h3 className="mt-2 text-xl font-bold text-slate-800">{t.t}</h3>
+                <span className="text-sm font-extrabold text-gold-dark">{n2(i)}</span>
+                <h3 className="mt-2 text-xl font-bold text-ink">{t.t}</h3>
                 <p className="mt-2 text-sm text-slate-500">{t.d}</p>
               </div>
             ))}
@@ -291,9 +273,9 @@ export default function DiagnosisPage() {
           <Title title={D.method.title} />
           <div className="grid gap-4 md:grid-cols-3">
             {D.method.items.map((m, i) => (
-              <div key={m.t} className="border-t-4 border-seum-blue bg-slate-50 p-7">
-                <span className="text-sm font-extrabold text-seum-blue">{n2(i)}</span>
-                <h3 className="mt-2 text-xl font-bold text-slate-800">{m.t}</h3>
+              <div key={m.t} className="border-t-4 border-gold bg-ivory p-7">
+                <span className="text-sm font-extrabold text-gold-dark">{n2(i)}</span>
+                <h3 className="mt-2 text-xl font-bold text-ink">{m.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-500">{m.d}</p>
               </div>
             ))}
@@ -309,7 +291,7 @@ export default function DiagnosisPage() {
           <div className="grid border-l border-t border-white/15 sm:grid-cols-2 md:grid-cols-3">
             {D.areas.items.map((a, i) => (
               <div key={a.t} className="border-b border-r border-white/15 p-7">
-                <span className="text-sm font-extrabold text-sky-300">{n2(i)}</span>
+                <span className="text-sm font-extrabold text-gold">{n2(i)}</span>
                 <h3 className="mt-2 text-lg font-bold">{a.t}</h3>
                 <p className="mt-2 text-sm text-white/65">{a.d}</p>
               </div>
@@ -326,8 +308,8 @@ export default function DiagnosisPage() {
           <div className="grid gap-4 md:grid-cols-3">
             {D.cases.items.map((c, i) => (
               <div key={c.t} className="border border-slate-200 p-6">
-                <span className="text-sm font-extrabold text-seum-blue">{n2(i)}</span>
-                <h3 className="mt-2 text-lg font-bold text-slate-800">{c.t}</h3>
+                <span className="text-sm font-extrabold text-gold-dark">{n2(i)}</span>
+                <h3 className="mt-2 text-lg font-bold text-ink">{c.t}</h3>
                 <dl className="mt-4 space-y-2 text-sm">
                   {[["실전 과제", c.task], ["관찰", c.see], ["교정 예시", c.fix]].map(([k, v]) => (
                     <div key={k} className="flex gap-3">
@@ -344,7 +326,7 @@ export default function DiagnosisPage() {
       </section>
 
       {/* ── 30분 진행 순서 ── */}
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-4xl px-6">
           <Title title={D.session.title} sub={D.session.sub} />
           <div className="border-t border-slate-300">
@@ -354,7 +336,7 @@ export default function DiagnosisPage() {
                   <span className="text-3xl font-extrabold text-seum-navy">{String(s.min).padStart(2, "0")}</span>
                   <span className="ml-1 text-xs text-slate-400">분</span>
                 </div>
-                <h3 className="font-bold text-slate-800">{s.t}</h3>
+                <h3 className="font-bold text-ink">{s.t}</h3>
                 <p className="col-start-2 text-sm text-slate-500 md:col-start-auto">{s.d}</p>
               </div>
             ))}
@@ -374,7 +356,7 @@ export default function DiagnosisPage() {
                   <div className="aspect-video bg-slate-100">
                     {src && <iframe src={src} title={k} className="h-full w-full" allowFullScreen />}
                   </div>
-                  <p className="mt-3 font-bold text-slate-800">{k}</p>
+                  <p className="mt-3 font-bold text-ink">{k}</p>
                   <p className="text-sm text-slate-500">{d}</p>
                 </div>
               ))}
@@ -398,13 +380,13 @@ export default function DiagnosisPage() {
             </ul>
           </div>
           <div className="mx-auto w-full max-w-xs bg-seum-navy p-8 text-white shadow-xl">
-            <p className="text-xs font-semibold text-sky-300">세움 시그니처</p>
+            <p className="text-xs font-semibold text-gold">세움 시그니처</p>
             <p className="mt-8 text-2xl font-extrabold leading-snug">말하기 체질진단<br />결과보고서</p>
             <div className="my-6 h-px bg-white/20" />
             <p className="text-sm text-white/70">개인별 분석 · 맞춤 교정 방향</p>
             <div className="mt-10 space-y-2">
               {[80, 60, 70].map((w) => (
-                <div key={w} className="h-1.5 bg-white/15"><div className="h-full bg-sky-300/70" style={{ width: `${w}%` }} /></div>
+                <div key={w} className="h-1.5 bg-white/15"><div className="h-full bg-gold" style={{ width: `${w}%` }} /></div>
               ))}
             </div>
           </div>
@@ -412,9 +394,9 @@ export default function DiagnosisPage() {
       </section>
 
       {/* ── 대표원장 ── */}
-      <section className="bg-slate-50 py-20 text-center">
+      <section className="bg-ivory py-20 text-center">
         <div className="mx-auto max-w-3xl px-6">
-          <h2 className="text-2xl font-bold text-slate-800 md:text-3xl">{D.director.title}</h2>
+          <h2 className="text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">{D.director.title}</h2>
           <p className="mt-5 text-sm leading-relaxed text-slate-500">{D.director.career}</p>
           <p className="mt-8 text-lg leading-relaxed text-seum-navy"><Lines text={D.director.quote} /></p>
           <Link to="/teachers" className="mt-8 inline-block border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:border-seum-navy">
@@ -453,17 +435,7 @@ export default function DiagnosisPage() {
       <section className="py-20">
         <div className="mx-auto max-w-3xl px-6">
           <Title title="예약 안내 및 자주 묻는 질문" />
-          <div className="border-t border-slate-200">
-            {D.faq.map((f) => (
-              <details key={f.q} className="group border-b border-slate-200 py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-slate-800">
-                  {f.q}
-                  <span className="ml-4 text-seum-blue transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-slate-500">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <Faq items={D.faq} />
         </div>
       </section>
     </div>

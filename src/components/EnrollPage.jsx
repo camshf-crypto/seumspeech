@@ -42,9 +42,9 @@ export function ApplyModal({ item, type, onClose }) {
           <h3 className="text-lg font-bold text-seum-navy">수강신청</h3>
           <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-700">✕</button>
         </div>
-        <p className="mb-1 font-bold text-slate-800">{item.name}</p>
+        <p className="mb-1 font-bold text-ink">{item.name}</p>
         {user ? (
-          <p className="mt-3 rounded-lg bg-slate-50 px-3 py-3 text-sm text-slate-600">
+          <p className="mt-3 rounded-lg bg-ivory px-3 py-3 text-sm text-slate-600">
             학생 계정으로 로그인해야 신청할 수 있어요. (지금 로그인: {profile?.name ?? "관리자"})
           </p>
         ) : (
@@ -54,9 +54,9 @@ export function ApplyModal({ item, type, onClose }) {
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => (window.location.href = loginUrl())}
-                className="rounded-lg bg-seum-blue py-3 text-sm font-bold text-white hover:bg-[#2a63c4]">로그인</button>
+                className="rounded-lg bg-gold py-3 text-sm font-bold text-seum-navy hover:bg-[#d4bf96]">로그인</button>
               <button type="button" onClick={() => (window.location.href = joinUrl())}
-                className="rounded-lg border border-seum-blue py-3 text-sm font-bold text-seum-blue hover:bg-blue-50">회원가입</button>
+                className="rounded-lg border border-gold py-3 text-sm font-bold text-gold-dark hover:bg-ivory">회원가입</button>
             </div>
             <p className="mt-2 text-center text-[11px] text-slate-400">처음이시면 회원가입 후 바로 로그인할 수 있어요.</p>
           </>
@@ -70,7 +70,7 @@ function StatusBadge({ status }) {
   const map = {
     마감임박: "bg-amber-100 text-amber-700",
     마감: "bg-slate-200 text-slate-500",
-    수강신청: "bg-blue-100 text-seum-blue",
+    수강신청: "bg-gold-light text-gold-dark",
   };
   return (
     <span className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${map[status] || map["수강신청"]}`}>
@@ -110,12 +110,12 @@ function Detail({ item, onBack }) {
   const closed = item.status === "마감";
 
   return (
-    <div className="bg-slate-50 pb-32 pt-24">
+    <div className="bg-ivory pb-32 pt-24">
       <div className="bg-white">
         <div className="mx-auto max-w-5xl px-6 py-10">
           <button
             onClick={onBack}
-            className="mb-6 flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-seum-blue"
+            className="mb-6 flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-gold-dark"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
               <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -124,7 +124,7 @@ function Detail({ item, onBack }) {
           </button>
 
           <div className="grid gap-8 md:grid-cols-2">
-            <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-seum-navy to-seum-blue text-white">
+            <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-seum-navy to-gold-dark text-white">
               <div className="text-center">
                 <p className="text-sm opacity-70">SEUM SPEECH</p>
                 <p className="mt-2 px-6 text-2xl font-bold">{item.name}</p>
@@ -138,10 +138,10 @@ function Detail({ item, onBack }) {
                   <Stars rating={DETAIL.rating} /> ({DETAIL.reviewCount})
                 </span>
               </div>
-              <h1 className="mb-3 text-3xl font-extrabold text-slate-800">{item.name}</h1>
+              <h1 className="mb-3 text-3xl font-extrabold text-ink">{item.name}</h1>
               <p className="mb-6 leading-relaxed text-slate-500">{DETAIL.tagline}</p>
 
-              <div className="space-y-2 rounded-xl bg-slate-50 p-5 text-sm">
+              <div className="space-y-2 rounded-xl bg-ivory p-5 text-sm">
                 <div className="flex">
                   <span className="w-24 font-semibold text-slate-400">수강기간</span>
                   <span className="font-medium text-slate-700">{item.period}</span>
@@ -156,7 +156,7 @@ function Detail({ item, onBack }) {
                 </div>
                 <div className="flex">
                   <span className="w-24 font-semibold text-slate-400">수강료</span>
-                  <span className="font-bold text-seum-blue">{item.price}</span>
+                  <span className="font-bold text-gold-dark">{item.price}</span>
                 </div>
               </div>
             </div>
@@ -166,11 +166,11 @@ function Detail({ item, onBack }) {
 
       <div className="mx-auto max-w-5xl space-y-6 px-6 pt-6">
         <section className="rounded-2xl bg-white p-8 shadow-sm">
-          <h2 className="mb-5 text-xl font-bold text-slate-800">🎁 수강생 혜택</h2>
+          <h2 className="mb-5 text-xl font-bold text-ink">🎁 수강생 혜택</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {DETAIL.benefits.map((b, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 flex-shrink-0 text-seum-blue" fill="none">
+                <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 flex-shrink-0 text-gold-dark" fill="none">
                   <path d="M5 12l4 4 10-10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {b}
@@ -180,19 +180,19 @@ function Detail({ item, onBack }) {
         </section>
 
         <section className="rounded-2xl bg-white p-8 shadow-sm">
-          <h2 className="mb-5 text-xl font-bold text-slate-800">📋 커리큘럼</h2>
+          <h2 className="mb-5 text-xl font-bold text-ink">📋 커리큘럼</h2>
           <div className="space-y-3">
             {DETAIL.curriculum.map((c, i) => (
               <div key={i} className="overflow-hidden rounded-xl border border-slate-100">
                 <button
                   onClick={() => setOpenStep(openStep === i ? null : i)}
-                  className="flex w-full items-center justify-between px-5 py-4 text-left hover:bg-slate-50"
+                  className="flex w-full items-center justify-between px-5 py-4 text-left hover:bg-ivory"
                 >
                   <span className="flex items-center gap-3">
                     <span className="flex h-8 w-12 items-center justify-center rounded-md bg-seum-navy text-xs font-bold text-white">
                       {c.step}
                     </span>
-                    <span className="font-bold text-slate-800">{c.title}</span>
+                    <span className="font-bold text-ink">{c.title}</span>
                   </span>
                   <span className="flex items-center gap-3">
                     <span className="text-xs text-slate-400">{c.time}</span>
@@ -202,10 +202,10 @@ function Detail({ item, onBack }) {
                   </span>
                 </button>
                 {openStep === i && (
-                  <ul className="space-y-2 border-t border-slate-100 bg-slate-50 px-5 py-4 pl-20">
+                  <ul className="space-y-2 border-t border-slate-100 bg-ivory px-5 py-4 pl-20">
                     {c.points.map((p, j) => (
                       <li key={j} className="flex items-start gap-2 text-sm text-slate-600">
-                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-seum-blue" />
+                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
                         {p}
                       </li>
                     ))}
@@ -217,10 +217,10 @@ function Detail({ item, onBack }) {
         </section>
 
         <section className="rounded-2xl bg-white p-8 shadow-sm">
-          <h2 className="mb-5 text-xl font-bold text-slate-800">🏷️ 수강 후기</h2>
+          <h2 className="mb-5 text-xl font-bold text-ink">🏷️ 수강 후기</h2>
           <div className="space-y-4">
             {DETAIL.bestReviews.map((r, i) => (
-              <div key={i} className="rounded-xl bg-slate-50 p-5">
+              <div key={i} className="rounded-xl bg-ivory p-5">
                 <div className="mb-2 flex items-center justify-between">
                   <span className="font-bold text-slate-700">{r.name}</span>
                   <span className="text-xs text-slate-400">{r.ago}</span>
@@ -233,7 +233,7 @@ function Detail({ item, onBack }) {
         </section>
 
         <section className="rounded-2xl bg-white p-8 shadow-sm">
-          <h2 className="mb-5 text-xl font-bold text-slate-800">📌 자주 묻는 질문</h2>
+          <h2 className="mb-5 text-xl font-bold text-ink">📌 자주 묻는 질문</h2>
           <div className="divide-y divide-slate-100">
             {DETAIL.faq.map((f, i) => (
               <div key={i}>
@@ -263,12 +263,12 @@ function Detail({ item, onBack }) {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
           <div className="hidden sm:block">
             <p className="text-sm text-slate-400">{item.name}</p>
-            <p className="text-lg font-bold text-seum-blue">{item.price}</p>
+            <p className="text-lg font-bold text-gold-dark">{item.price}</p>
           </div>
           <div className="flex flex-1 gap-3 sm:flex-none">
             <button
               onClick={() => LINKS.tel && (window.location.href = `tel:${LINKS.tel}`)}
-              className="flex-1 rounded-xl border border-slate-300 px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:flex-none"
+              className="flex-1 rounded-xl border border-slate-300 px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-ivory sm:flex-none"
             >
               전화상담
             </button>
@@ -276,7 +276,7 @@ function Detail({ item, onBack }) {
               onClick={apply}
               disabled={closed}
               className={`flex-1 rounded-xl px-10 py-3.5 text-sm font-bold transition sm:flex-none ${
-                closed ? "cursor-not-allowed bg-slate-200 text-slate-400" : "bg-seum-blue text-white hover:bg-[#2a63c4]"
+                closed ? "cursor-not-allowed bg-slate-200 text-slate-400" : "bg-gold text-seum-navy hover:bg-[#d4bf96]"
               }`}
             >
               {closed ? "마감되었습니다" : "수강신청 하기"}
@@ -303,9 +303,9 @@ export default function EnrollPage() {
   const list = CLASS_LIST.filter((c) => c.branch === branch);
 
   return (
-    <section className="min-h-screen bg-slate-50 pb-24 pt-28">
+    <section className="min-h-screen bg-ivory pb-24 pt-28">
       <div className="mx-auto max-w-5xl px-6">
-        <h1 className="mb-2 text-center text-3xl font-extrabold text-slate-800">수강신청</h1>
+        <h1 className="mb-2 text-center text-3xl font-extrabold text-ink">수강신청</h1>
         <p className="mb-10 text-center text-slate-500">세움스피치학원의 개설 강의를 확인하고 바로 신청하세요.</p>
 
         <div className="mb-10 flex justify-center gap-2">
@@ -338,9 +338,9 @@ export default function EnrollPage() {
               <button
                 key={i}
                 onClick={() => setDetail(c)}
-                className="block w-full border-t border-slate-100 px-6 py-5 text-left transition hover:bg-slate-50 md:grid md:grid-cols-[2fr_1.4fr_1.3fr_1fr_1fr] md:items-center md:gap-4"
+                className="block w-full border-t border-slate-100 px-6 py-5 text-left transition hover:bg-ivory md:grid md:grid-cols-[2fr_1.4fr_1.3fr_1fr_1fr] md:items-center md:gap-4"
               >
-                <span className="block font-bold text-slate-800">{c.name}</span>
+                <span className="block font-bold text-ink">{c.name}</span>
                 <span className="mt-1 block text-sm text-slate-500 md:mt-0">{c.period}</span>
                 <span className="mt-1 block text-sm text-slate-500 md:mt-0">{c.time}</span>
                 <span className="mt-1 block text-sm text-slate-500 md:mt-0">{c.teacher}</span>

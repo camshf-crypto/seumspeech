@@ -63,7 +63,7 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-ivory px-4">
       <div className="w-full max-w-sm border border-slate-200 bg-white p-8 shadow-sm">
         <h1 className="mb-6 text-center text-2xl font-bold text-seum-navy">
           로그인
@@ -76,7 +76,7 @@ export default function Login() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mb-4 w-full border border-slate-300 px-3 py-2.5 outline-none focus:border-seum-blue"
+          className="mb-4 w-full border border-slate-300 px-3 py-2.5 outline-none focus:border-gold"
           placeholder="example@email.com"
         />
 
@@ -88,23 +88,23 @@ export default function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-          className="mb-4 w-full border border-slate-300 px-3 py-2.5 outline-none focus:border-seum-blue"
+          className="mb-4 w-full border border-slate-300 px-3 py-2.5 outline-none focus:border-gold"
           placeholder="비밀번호"
         />
 
-        {error && <p className="mb-3 text-sm text-red-500">{error}</p>}
+        {error && <p className="mb-3 text-sm text-gold">{error}</p>}
 
         <button
           onClick={handleLogin}
           disabled={loading}
-          className="w-full bg-seum-blue py-3 font-bold text-white hover:bg-[#2a63c4] disabled:opacity-60"
+          className="w-full bg-gold py-3 font-bold text-seum-navy hover:bg-[#d4bf96] disabled:opacity-60"
         >
           {loading ? "로그인 중..." : "로그인"}
         </button>
 
         <p className="mt-5 text-center text-sm text-slate-500">
           아직 회원이 아니신가요?{" "}
-          <Link to="/join" className="font-semibold text-seum-blue">
+          <Link to="/join" className="font-semibold text-gold-dark">
             회원 등록
           </Link>
         </p>

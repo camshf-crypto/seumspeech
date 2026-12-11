@@ -145,16 +145,16 @@ export default function Checkout() {
       <Shell>
         <div className="mx-auto max-w-lg py-20">
           <div className="text-center">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-3xl text-seum-blue">✓</div>
-            <h1 className="mb-2 text-2xl font-extrabold text-slate-800">수강신청이 접수되었어요</h1>
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-ivory text-3xl text-gold-dark">✓</div>
+            <h1 className="mb-2 text-2xl font-extrabold text-ink">수강신청이 접수되었어요</h1>
             <p className="text-slate-500">{item.name}</p>
           </div>
 
-          <div className="mt-8 rounded-2xl border-2 border-seum-blue bg-white p-6">
-            <p className="text-sm font-bold text-seum-blue">아래 계좌로 예약금을 입금해 주세요</p>
+          <div className="mt-8 rounded-2xl border-2 border-gold bg-white p-6">
+            <p className="text-sm font-bold text-gold-dark">아래 계좌로 예약금을 입금해 주세요</p>
             <p className="mt-3 text-3xl font-extrabold text-slate-900">{won(done.deposit_amount ?? deposit)}</p>
-            <div className="mt-4 rounded-xl bg-slate-50 p-4">
-              <p className="text-lg font-bold text-slate-800">{DEPOSIT.bank} {DEPOSIT.account}</p>
+            <div className="mt-4 rounded-xl bg-ivory p-4">
+              <p className="text-lg font-bold text-ink">{DEPOSIT.bank} {DEPOSIT.account}</p>
               <p className="text-sm text-slate-500">예금주 {DEPOSIT.holder}</p>
               <button type="button" onClick={copyAccount}
                 className="mt-3 w-full rounded-lg border border-slate-300 bg-white py-2 text-sm font-bold text-slate-600 hover:bg-slate-100">
@@ -162,7 +162,7 @@ export default function Checkout() {
               </button>
             </div>
             <p className="mt-4 text-sm text-slate-600">
-              입금자명 <b className="text-slate-800">{done.depositor}</b> · 신청 후 <b className="text-red-500">{DEPOSIT.hours}시간 안</b>에 입금해 주세요.
+              입금자명 <b className="text-ink">{done.depositor}</b> · 신청 후 <b className="text-gold">{DEPOSIT.hours}시간 안</b>에 입금해 주세요.
             </p>
           </div>
 
@@ -173,7 +173,7 @@ export default function Checkout() {
           <p className="mt-3 text-xs text-slate-400">주문번호 {done.order_no}</p>
 
           <button type="button" onClick={() => (window.location.href = "/my")}
-            className="mt-8 w-full rounded-xl bg-seum-blue py-4 font-bold text-white hover:bg-[#2a63c4]">
+            className="mt-8 w-full rounded-xl bg-gold py-4 font-bold text-seum-navy hover:bg-[#d4bf96]">
             내 강의실로 가기
           </button>
         </div>
@@ -185,15 +185,15 @@ export default function Checkout() {
     return (
       <Shell>
         <div className="mx-auto max-w-md py-24 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-3xl text-seum-blue">✓</div>
-          <h1 className="mb-2 text-2xl font-extrabold text-slate-800">결제가 완료되었어요</h1>
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-ivory text-3xl text-gold-dark">✓</div>
+          <h1 className="mb-2 text-2xl font-extrabold text-ink">결제가 완료되었어요</h1>
           <p className="mb-1 text-slate-500">{item.name}</p>
           <p className="mb-6 text-sm leading-relaxed text-slate-500">
             원장님 확인 후 수강이 확정되며, 곧 안내 연락을 드립니다.
             <br /><span className="text-xs text-slate-400">주문번호 {done.order_no} · {won(done.amount)}</span>
           </p>
           <button type="button" onClick={() => (window.location.href = "/my")}
-            className="w-full rounded-xl bg-seum-blue py-4 font-bold text-white hover:bg-[#2a63c4]">
+            className="w-full rounded-xl bg-gold py-4 font-bold text-seum-navy hover:bg-[#d4bf96]">
             내 강의실로 가기
           </button>
         </div>
@@ -206,58 +206,58 @@ export default function Checkout() {
       <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:items-start">
         {/* ───── 왼쪽 ───── */}
         <div>
-          <h2 className="mb-4 text-2xl font-extrabold text-slate-800">주문 상품</h2>
+          <h2 className="mb-4 text-2xl font-extrabold text-ink">주문 상품</h2>
           <div className="mb-10 flex items-center gap-5 rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex h-[92px] w-[150px] shrink-0 items-center rounded-xl bg-gradient-to-br from-seum-navy to-seum-blue px-4">
+            <div className="flex h-[92px] w-[150px] shrink-0 items-center rounded-xl bg-gradient-to-br from-seum-navy to-gold-dark px-4">
               <p className="whitespace-pre-line text-[15px] font-extrabold leading-tight text-white">{item.thumb}</p>
             </div>
             <div className="min-w-0">
               <p className="mb-1 text-sm text-slate-400">{item.sub}</p>
-              <p className="mb-2 font-bold text-slate-800">{item.name}</p>
-              <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-seum-blue">
+              <p className="mb-2 font-bold text-ink">{item.name}</p>
+              <span className="rounded-md bg-ivory px-2.5 py-1 text-xs font-bold text-gold-dark">
                 {item.type === "online" ? "온라인 수업" : "오프라인 수업"}
               </span>
             </div>
           </div>
 
-          <h2 className="mb-4 text-2xl font-extrabold text-slate-800">수강권 선택</h2>
+          <h2 className="mb-4 text-2xl font-extrabold text-ink">수강권 선택</h2>
           <button type="button" onClick={() => setTicketOpen((v) => !v)}
-            className="mb-3 flex w-full items-center justify-between rounded-2xl border-2 border-seum-blue bg-white px-5 py-4 text-left">
+            className="mb-3 flex w-full items-center justify-between rounded-2xl border-2 border-gold bg-white px-5 py-4 text-left">
             <span>
-              <span className="block font-bold text-seum-blue">{ticket.label}</span>
+              <span className="block font-bold text-gold-dark">{ticket.label}</span>
               <span className="text-sm text-slate-500">
                 {saleOff > 0 && <span className="mr-2 text-slate-400 line-through">{won(ticket.listPrice)}</span>}
                 {won(ticket.price)}
               </span>
             </span>
-            <span className={`text-seum-blue transition ${ticketOpen ? "rotate-180" : ""}`}>⌄</span>
+            <span className={`text-gold-dark transition ${ticketOpen ? "rotate-180" : ""}`}>⌄</span>
           </button>
           {ticketOpen && item.tickets.length > 1 && (
             <div className="mb-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
               {item.tickets.map((t) => (
                 <button key={t.key} type="button" onClick={() => { setTicketKey(t.key); setTicketOpen(false); }}
-                  className="block w-full border-b border-slate-100 px-5 py-3 text-left last:border-0 hover:bg-slate-50">
+                  className="block w-full border-b border-slate-100 px-5 py-3 text-left last:border-0 hover:bg-ivory">
                   <span className="font-semibold text-slate-700">{t.label}</span>
                   <span className="ml-2 text-sm text-slate-400">{won(t.price)}</span>
                 </button>
               ))}
             </div>
           )}
-          <div className="mb-10 rounded-2xl bg-slate-50 p-6">
-            <p className="mb-1 flex items-center gap-2 font-bold text-slate-800">
+          <div className="mb-10 rounded-2xl bg-ivory p-6">
+            <p className="mb-1 flex items-center gap-2 font-bold text-ink">
               {ticket.label}
-              <span className="rounded bg-seum-blue px-2 py-0.5 text-xs font-bold text-white">대표</span>
+              <span className="rounded bg-gold px-2 py-0.5 text-xs font-bold text-seum-navy">대표</span>
             </p>
             <p className="mb-4 text-sm text-slate-400">{item.type === "online" ? "온라인 화상 수업" : item.branchName}</p>
             {ticket.lines.map((l) => (
               <p key={l} className="mb-1.5 flex items-center gap-2 text-sm text-slate-600">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-100 text-[11px] text-seum-blue">✓</span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-light text-[11px] text-gold-dark">✓</span>
                 {l}
               </p>
             ))}
           </div>
 
-          <h2 className="mb-4 text-2xl font-extrabold text-slate-800">쿠폰</h2>
+          <h2 className="mb-4 text-2xl font-extrabold text-ink">쿠폰</h2>
           <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4 text-slate-400">
             <span>🎟 사용 가능한 쿠폰이 없어요</span>
             <span>⌄</span>
@@ -265,33 +265,33 @@ export default function Checkout() {
         </div>
 
         {/* ───── 오른쪽: 결제 ───── */}
-        <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-7 lg:sticky lg:top-28">
-          <h2 className="mb-4 border-b border-slate-200 pb-4 text-lg font-extrabold text-slate-800">결제 금액</h2>
+        <aside className="rounded-2xl border border-slate-200 bg-ivory p-7 lg:sticky lg:top-28">
+          <h2 className="mb-4 border-b border-slate-200 pb-4 text-lg font-extrabold text-ink">결제 금액</h2>
           <div className="flex justify-between border-b border-slate-200 pb-4 text-slate-500">
             <span>정가</span><span className="text-slate-700">{won(ticket.listPrice)}</span>
           </div>
           {saleOff > 0 && (
             <div className="flex justify-between border-b border-slate-200 py-4 text-slate-500">
               <span>할인</span>
-              <span className="font-semibold text-red-500">
+              <span className="font-semibold text-gold">
                 -{won(saleOff)} <span className="text-xs">({Math.round((saleOff / ticket.listPrice) * 100)}%)</span>
               </span>
             </div>
           )}
           {discount > 0 && (
             <div className="flex justify-between border-b border-slate-200 py-4 text-slate-500">
-              <span>쿠폰 할인</span><span className="text-red-500">-{won(discount)}</span>
+              <span>쿠폰 할인</span><span className="text-gold">-{won(discount)}</span>
             </div>
           )}
           {isDeposit ? (
             <>
               <div className="flex items-end justify-between border-b border-slate-200 py-5">
-                <span className="font-bold text-slate-800">총 수강료</span>
-                <span className="text-xl font-extrabold text-slate-800">{won(total)}</span>
+                <span className="font-bold text-ink">총 수강료</span>
+                <span className="text-xl font-extrabold text-ink">{won(total)}</span>
               </div>
-              <div className="mt-5 rounded-2xl border-2 border-seum-blue bg-white p-5">
+              <div className="mt-5 rounded-2xl border-2 border-gold bg-white p-5">
                 <div className="flex items-end justify-between">
-                  <span className="font-bold text-seum-blue">지금 입금할 예약금</span>
+                  <span className="font-bold text-gold-dark">지금 입금할 예약금</span>
                   <span className="text-3xl font-extrabold text-slate-900">
                     {deposit.toLocaleString()}<span className="text-base font-bold">원</span>
                   </span>
@@ -302,10 +302,10 @@ export default function Checkout() {
                 <span className="font-semibold text-slate-700">{won(rest)}</span>
               </div>
 
-              <label className="mb-2 mt-2 block font-bold text-slate-800">입금자명</label>
+              <label className="mb-2 mt-2 block font-bold text-ink">입금자명</label>
               <input value={depositor} onChange={(e) => setDepositor(e.target.value)}
                 placeholder={profile?.name ? `${profile.name} (다르면 입력)` : "입금하실 분 이름"}
-                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-seum-blue" />
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-gold" />
 
               <ul className="mt-5 space-y-1.5 text-sm leading-relaxed text-slate-500">
                 <li>· 신청 후 <b className="text-slate-700">{DEPOSIT.hours}시간 안</b>에 입금해 주세요. 계좌번호는 다음 화면에서 안내해 드려요.</li>
@@ -313,38 +313,38 @@ export default function Checkout() {
               </ul>
 
               <label className="mt-6 flex cursor-pointer items-center gap-3 text-slate-700">
-                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="h-5 w-5 accent-seum-blue" />
+                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="h-5 w-5 accent-gold-dark" />
                 <span>[필수] 예약금 안내 및 환불 규정에 동의합니다</span>
               </label>
 
               <button type="button" onClick={pay} disabled={busy || total <= 0}
-                className={`mt-5 w-full rounded-xl py-4 text-lg font-bold text-white transition ${agree ? "bg-seum-blue hover:bg-[#2a63c4]" : "bg-slate-300"} disabled:opacity-60`}>
+                className={`mt-5 w-full rounded-xl py-4 text-lg font-bold text-white transition ${agree ? "bg-gold hover:bg-[#d4bf96]" : "bg-slate-300"} disabled:opacity-60`}>
                 {busy ? "처리 중..." : "예약금 입금 신청하기"}
               </button>
             </>
           ) : (
           <>
           <div className="flex items-end justify-between border-b border-slate-200 py-6">
-            <span className="font-bold text-slate-800">최종 결제금액</span>
+            <span className="font-bold text-ink">최종 결제금액</span>
             <span className="text-3xl font-extrabold text-slate-900">
               {total.toLocaleString()}<span className="text-base font-bold">원</span>
             </span>
           </div>
 
-          <h3 className="mb-3 mt-6 font-bold text-slate-800">결제수단</h3>
+          <h3 className="mb-3 mt-6 font-bold text-ink">결제수단</h3>
           <div className="space-y-3">
             {METHODS.map((m) => {
               const on = method === m.key;
               return (
                 <button key={m.key} type="button" onClick={() => setMethod(m.key)}
-                  className={`flex w-full items-center gap-4 rounded-2xl border-2 bg-white p-4 text-left transition ${on ? "border-seum-blue" : "border-slate-200 hover:border-slate-300"}`}>
+                  className={`flex w-full items-center gap-4 rounded-2xl border-2 bg-white p-4 text-left transition ${on ? "border-gold" : "border-slate-200 hover:border-slate-300"}`}>
                   <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl ${m.bg}`}>{m.icon}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-bold text-slate-800">{m.name}</span>
+                    <span className="block font-bold text-ink">{m.name}</span>
                     <span className="block text-sm text-slate-400">{m.desc}</span>
                   </span>
-                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-seum-blue" : "border-slate-300"}`}>
-                    {on && <span className="h-3 w-3 rounded-full bg-seum-blue" />}
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-gold" : "border-slate-300"}`}>
+                    {on && <span className="h-3 w-3 rounded-full bg-gold" />}
                   </span>
                 </button>
               );
@@ -352,12 +352,12 @@ export default function Checkout() {
           </div>
 
           <label className="mt-6 flex cursor-pointer items-center gap-3 text-slate-700">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="h-5 w-5 accent-seum-blue" />
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="h-5 w-5 accent-gold-dark" />
             <span>[필수] 결제 진행 및 이용약관에 동의합니다</span>
           </label>
 
           <button type="button" onClick={pay} disabled={busy || total <= 0}
-            className={`mt-5 w-full rounded-xl py-4 text-lg font-bold text-white transition ${agree ? "bg-seum-blue hover:bg-[#2a63c4]" : "bg-slate-300"} disabled:opacity-60`}>
+            className={`mt-5 w-full rounded-xl py-4 text-lg font-bold text-white transition ${agree ? "bg-gold hover:bg-[#d4bf96]" : "bg-slate-300"} disabled:opacity-60`}>
             {busy ? "처리 중..." : "결제하기"}
           </button>
           </>

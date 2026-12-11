@@ -1,3 +1,4 @@
+import { PageHero } from "../components/v9";
 import { useEffect, useState } from "react";
 import { TEACHERS } from "../config";
 import { supabase } from "../lib/supabase";
@@ -67,10 +68,8 @@ export default function Teachers() {
   }, []);
 
   return (
-    <div className="bg-white pt-16">
-      <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-800">강사 소개</h1>
-      </div>
+    <div className="bg-white">
+      <PageHero kicker="강사 소개" title={"당신의 변화에\n전문성을 더합니다."} sub="말하기의 고민은 다릅니다. 목표와 특성에 맞는 강사진을 만나보세요." />
 
       {/* 말을 잘하는 사람 vs 잘 가르치는 사람 */}
       <section className="pt-16">
@@ -79,7 +78,7 @@ export default function Teachers() {
             <h2 className="text-2xl font-extrabold leading-snug text-seum-navy md:text-3xl">
               말을 잘하는 사람과
               <br />
-              말을 잘 <span className="text-seum-blue">가르치는</span> 사람은 다릅니다.
+              말을 잘 <span className="text-gold-dark">가르치는</span> 사람은 다릅니다.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-slate-500">
               세움스피치는 말하기에 대한 전문성과
@@ -92,7 +91,7 @@ export default function Teachers() {
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-seum-navy shadow-sm">
                     {p.icon}
                   </span>
-                  <h3 className="mt-4 text-base font-bold text-slate-800">{p.title}</h3>
+                  <h3 className="mt-4 text-base font-bold text-ink">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-500">
                     {p.desc[0]}
                     <br />
@@ -109,7 +108,7 @@ export default function Teachers() {
       {/* 대표원장 (글: config / 사진: DB) */}
       <section className="py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <p className="mb-2 text-center text-seum-blue">{principal.catch}</p>
+          <p className="mb-2 text-center text-gold-dark">{principal.catch}</p>
           <p className="mb-12 text-center text-lg text-slate-500">{principal.intro}</p>
 
           <div className="grid items-start gap-10 md:grid-cols-2">
@@ -121,7 +120,7 @@ export default function Teachers() {
                   <div className="flex h-full w-full items-center justify-center text-slate-300">대표원장 사진</div>
                 )}
               </div>
-              <h2 className="mt-6 text-2xl font-extrabold text-slate-800">{principal.name}</h2>
+              <h2 className="mt-6 text-2xl font-extrabold text-ink">{principal.name}</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {principal.tags.map((t) => (
                   <span key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-500">#{t}</span>
@@ -129,20 +128,20 @@ export default function Teachers() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 p-8">
-              <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-slate-800">
+            <div className="rounded-2xl bg-ivory p-8">
+              <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-ink">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-seum-navy text-xs font-bold text-white">현</span>
                 주요 경력
               </h3>
               <ul className="mb-8 space-y-2">
                 {principal.careerNow.map((c, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-seum-blue" />
+                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
                     {c}
                   </li>
                 ))}
               </ul>
-              <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-800">
+              <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-ink">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-400 text-xs font-bold text-white">전</span>
                 이력
               </h3>
@@ -156,14 +155,14 @@ export default function Teachers() {
               </ul>
               {principal.books?.length > 0 && (
                 <>
-                  <h3 className="mb-4 mt-8 flex items-center gap-2 text-lg font-bold text-slate-800">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-seum-blue text-xs font-bold text-white">책</span>
+                  <h3 className="mb-4 mt-8 flex items-center gap-2 text-lg font-bold text-ink">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-xs font-bold text-seum-navy">책</span>
                     저서
                   </h3>
                   <ul className="space-y-2">
                     {principal.books.map((b, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
-                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-seum-blue" />
+                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
                         『{b}』
                       </li>
                     ))}
@@ -176,9 +175,9 @@ export default function Teachers() {
       </section>
 
       {/* 강사진 (DB) */}
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-3 text-center text-2xl font-bold text-slate-800 md:text-3xl">세움스피치 강사진</h2>
+          <h2 className="mb-3 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">세움스피치 강사진</h2>
           <p className="mb-12 text-center text-slate-500">세움스피치의 강사진은 모두 스피치 분야에서 최고 수준의 강사진만을 모셨습니다.</p>
 
           {loading ? (
@@ -201,8 +200,8 @@ export default function Teachers() {
                     )}
                   </div>
                   <div className="p-6">
-                    {t.field ? <p className="mb-2 text-xs font-medium text-seum-blue">{t.field}</p> : null}
-                    <h3 className="mb-3 text-lg font-bold text-slate-800">{t.name}</h3>
+                    {t.field ? <p className="mb-2 text-xs font-medium text-gold-dark">{t.field}</p> : null}
+                    <h3 className="mb-3 text-lg font-bold text-ink">{t.name}</h3>
                     {t.subjects?.length ? (
                       <div className="flex flex-wrap gap-1">
                         {t.subjects.map((s, i) => (
@@ -234,7 +233,7 @@ export default function Teachers() {
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <button
               onClick={() => (window.location.href = "/consult")}
-              className="rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-seum-navy transition hover:bg-slate-100"
+              className="rounded-xl bg-gold px-7 py-3.5 text-sm font-bold text-seum-navy transition hover:bg-[#d4bf96]"
             >
               교육 상담 신청
             </button>
@@ -264,7 +263,7 @@ export default function Teachers() {
                     <div className="flex h-full w-full items-center justify-center text-slate-300">사진 없음</div>
                   )}
                 </div>
-                <h2 className="mt-5 text-2xl font-extrabold text-slate-800">
+                <h2 className="mt-5 text-2xl font-extrabold text-ink">
                   {selected.name}
                   {selected.role ? <span className="ml-1 text-base font-medium text-slate-400">{selected.role}</span> : null}
                 </h2>
@@ -274,29 +273,29 @@ export default function Teachers() {
               <div>
                 {selected.subjects?.length ? (
                   <>
-                    <h3 className="mb-3 text-lg font-bold text-slate-800">담당과목</h3>
+                    <h3 className="mb-3 text-lg font-bold text-ink">담당과목</h3>
                     <div className="mb-6 flex flex-wrap gap-2">
                       {selected.subjects.map((s, i) => (
-                        <span key={i} className="rounded-full bg-seum-blue px-3 py-1.5 text-sm font-medium text-white">#{s}</span>
+                        <span key={i} className="rounded-full bg-gold px-3 py-1.5 text-sm font-medium text-seum-navy">#{s}</span>
                       ))}
                     </div>
                   </>
                 ) : null}
                 {selected.career_main ? (
                   <>
-                    <h3 className="mb-3 text-lg font-bold text-slate-800">주요이력</h3>
+                    <h3 className="mb-3 text-lg font-bold text-ink">주요이력</h3>
                     <p className="mb-6 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">{selected.career_main}</p>
                   </>
                 ) : null}
                 {selected.career_summary ? (
                   <>
-                    <h3 className="mb-3 text-lg font-bold text-slate-800">주요약력</h3>
+                    <h3 className="mb-3 text-lg font-bold text-ink">주요약력</h3>
                     <p className="mb-6 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">{selected.career_summary}</p>
                   </>
                 ) : null}
                 {selected.one_liner ? (
                   <>
-                    <h3 className="mb-3 text-lg font-bold text-slate-800">한마디</h3>
+                    <h3 className="mb-3 text-lg font-bold text-ink">한마디</h3>
                     <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-600">{selected.one_liner}</p>
                   </>
                 ) : null}

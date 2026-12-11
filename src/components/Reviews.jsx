@@ -1,3 +1,4 @@
+import { PageHero } from "./v9";
 import { useState } from "react";
 import { REVIEWS_PAGE, REVIEW_CATS, LINKS } from "../config";
 
@@ -6,7 +7,7 @@ function Stars() {
 }
 
 const CAT_COLOR = {
-  스피치: "bg-blue-100 text-seum-blue",
+  스피치: "bg-gold-light text-gold-dark",
   보이스: "bg-emerald-100 text-emerald-600",
   면접: "bg-amber-100 text-amber-700",
   프레젠테이션: "bg-violet-100 text-violet-600",
@@ -19,12 +20,8 @@ export default function Reviews() {
   const list = cat === "전체" ? REVIEWS_PAGE : REVIEWS_PAGE.filter((r) => r.cat === cat);
 
   return (
-    <div className="bg-white pt-16">
-      <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <p className="text-sm font-medium text-slate-400">COMMUNITY</p>
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-800">수강후기</h1>
-        <p className="mt-3 text-slate-500">생생한 수강 후기를 만나보세요.</p>
-      </div>
+    <div className="bg-white">
+      <PageHero compact title="수강후기" sub="생생한 수강 후기를 만나보세요." />
 
       <section className="py-14">
         <div className="mx-auto max-w-6xl px-6">
@@ -55,7 +52,7 @@ export default function Reviews() {
                   </div>
 
                   {/* 제목 */}
-                  <h3 className="mb-2 text-lg font-bold leading-snug text-slate-800">{r.title}</h3>
+                  <h3 className="mb-2 text-lg font-bold leading-snug text-ink">{r.title}</h3>
 
                   {/* 본문 */}
                   <p className="mb-5 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-4">{r.text}</p>
@@ -89,7 +86,7 @@ export default function Reviews() {
       <section className="bg-seum-navy px-6 py-20 text-center">
         <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">다음 합격 후기의 주인공은 당신입니다</h2>
         <p className="mb-7 text-white/70">세움스피치와 함께 확실한 변화를 시작하세요.</p>
-        <button onClick={go} className="bg-white px-8 py-3.5 text-sm font-bold text-seum-navy transition hover:bg-slate-100">
+        <button onClick={go} className="bg-gold px-8 py-3.5 text-sm font-bold text-seum-navy transition hover:bg-[#d4bf96]">
           수강신청 바로가기
         </button>
       </section>

@@ -29,8 +29,8 @@ export default function Courses() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-          세움스피치학원의 <span className="text-seum-blue">인기 강좌</span>를 소개합니다.
+        <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+          세움스피치학원의 <span className="text-gold-dark">인기 강좌</span>를 소개합니다.
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
           {LIST.map((c, i) => {
@@ -41,7 +41,7 @@ export default function Courses() {
               <a
                 key={i}
                 href="#"
-                className="group overflow-hidden bg-slate-50 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                className="group overflow-hidden bg-ivory shadow-sm transition hover:-translate-y-1 hover:shadow-md"
               >
                 {/* 칸 비율을 4:3으로 고정해 세 장의 크기를 통일 */}
                 <div className="aspect-[4/3] w-full bg-slate-100">
@@ -54,7 +54,7 @@ export default function Courses() {
                   )}
                 </div>
                 <div className="p-6">
-                  <h3 className="mb-2 text-lg font-bold text-slate-800">{c.t}</h3>
+                  <h3 className="mb-2 text-lg font-bold text-ink">{c.t}</h3>
                   <p className="mb-5 text-sm leading-relaxed text-slate-500">{c.d}</p>
                   <span className="inline-block bg-seum-navy px-5 py-2 text-xs font-medium text-white">
                     강의 자세히 보기

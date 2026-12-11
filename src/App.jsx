@@ -157,17 +157,13 @@ export default function App() {
   // 면접 사이트면 면접 전용 헤더, 아니면 스피치 헤더
   const isInterview = pathname.startsWith("/interview");
 
-  // 메인 페이지(/home, /interview)는 Hero가 헤더 뒤까지 꽉 차야 하므로 위 여백 없음
-  // 나머지 페이지(고입면접 포함)는 헤더에 안 가리도록 위 여백(136px) 줌
-  const isMain =
-    pathname === "/home" ||
-    pathname === "/interview";
+  // 헤더 높이만큼 위 여백 (모바일 64px · PC 124px)
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900">
       {isInterview ? <InterviewHeader /> : <Header />}
       <FloatingQuick />
-      <main className={isMain ? "" : "pt-[136px]"}>
+      <main className="pt-16 md:pt-[124px]">
         <Routes>
           <Route path="/home" element={<Home />} />
           <Route path="/interview" element={<InterviewHome />} />

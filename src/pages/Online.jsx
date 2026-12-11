@@ -114,7 +114,7 @@ export default function Online() {
   };
 
   return (
-    <div className="bg-white text-slate-800">
+    <div className="bg-white text-ink">
       {/* 상단 바 */}
       <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
@@ -188,7 +188,7 @@ export default function Online() {
             <h3 className="mt-12 text-xl font-extrabold text-seum-navy">이런 분께 맞습니다</h3>
             <ul className="mt-4 space-y-2">
               {FOR_WHO.map((t) => (
-                <li key={t} className="flex gap-3 bg-slate-50 px-4 py-3 text-[15px]">
+                <li key={t} className="flex gap-3 bg-ivory px-4 py-3 text-[15px]">
                   <span className="font-bold text-teal-600">✓</span>{t}
                 </li>
               ))}
@@ -317,7 +317,7 @@ export default function Online() {
                 <li key={k} className="flex gap-3"><span className="w-10 text-slate-400">{k}</span><span>{v}</span></li>
               ))}
             </ul>
-            <a href={ONLINE.applyLink} className="mt-6 block bg-seum-navy py-4 text-center font-bold text-white hover:bg-seum-blue">
+            <a href={ONLINE.applyLink} className="mt-6 block bg-seum-navy py-4 text-center font-bold text-white hover:bg-gold">
               수강 신청하기
             </a>
             <p className="mt-3 text-center text-xs text-slate-400">정원이 차면 다음 기수로 넘어갑니다</p>

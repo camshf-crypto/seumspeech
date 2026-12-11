@@ -16,22 +16,22 @@ export function OnlineTopBar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
         <button type="button" onClick={() => (window.location.href = "/online")} className="flex items-center gap-2">
           {logoSrc ? <img src={logoSrc} alt="세움스피치" className="h-9 w-auto object-contain" /> : <span className="text-lg font-extrabold text-seum-navy">세움스피치</span>}
-          <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-bold text-seum-blue">온라인</span>
+          <span className="rounded bg-ivory px-2 py-0.5 text-xs font-bold text-gold-dark">온라인</span>
         </button>
         {user ? (
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => (window.location.href = myPath)}
-              className="rounded-lg bg-seum-navy px-3 py-2 text-sm font-bold text-white hover:bg-[#24386f]">
+              className="rounded-lg bg-seum-navy px-3 py-2 text-sm font-bold text-white hover:bg-deep">
               {role === "master" ? "관리자" : role === "teacher" ? "강사실" : "내 강의실"}
             </button>
             <button type="button" onClick={async () => { await signOut(); window.location.href = "/online"; }}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-50">
+              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-500 hover:bg-ivory">
               로그아웃
             </button>
           </div>
         ) : (
           <button type="button" onClick={() => (window.location.href = `/login?${new URLSearchParams({ next: here })}`)}
-            className="rounded-lg border border-seum-blue px-4 py-2 text-sm font-bold text-seum-blue hover:bg-seum-blue hover:text-white">
+            className="rounded-lg border border-gold px-4 py-2 text-sm font-bold text-gold-dark hover:bg-gold hover:text-seum-navy">
             로그인
           </button>
         )}
@@ -75,18 +75,18 @@ export default function OnlineEnroll() {
   return (
     <>
     <OnlineTopBar />
-    <section className="min-h-screen bg-slate-50 pb-24 pt-12">
+    <section className="min-h-screen bg-ivory pb-24 pt-12">
       <div className="mx-auto max-w-4xl px-6">
-        <p className="mb-2 text-center text-sm font-bold text-seum-blue">ONLINE CLASS</p>
-        <h1 className="mb-2 text-center text-3xl font-extrabold text-slate-800">온라인 수업 수강신청</h1>
+        <span className="mx-auto mb-5 block h-px w-12 bg-gold" />
+        <h1 className="mb-2 text-center text-3xl font-extrabold text-ink">온라인 수업 수강신청</h1>
         <p className="mb-10 text-center text-slate-500">어디서든 화상으로 듣는 세움스피치 단체반입니다.</p>
 
         {/* 수업 방식 */}
         <div className="mb-10 grid gap-3 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <div key={s.t} className="rounded-2xl bg-white p-5 shadow-sm">
-              <p className="mb-1 text-xs font-bold text-seum-blue">STEP {i + 1}</p>
-              <p className="mb-1 font-bold text-slate-800">{s.t}</p>
+              <p className="mb-1 text-xs font-bold text-gold-dark">STEP {i + 1}</p>
+              <p className="mb-1 font-bold text-ink">{s.t}</p>
               <p className="text-sm leading-relaxed text-slate-500">{s.d}</p>
             </div>
           ))}
@@ -100,12 +100,12 @@ export default function OnlineEnroll() {
               <div key={c.name} className="rounded-2xl bg-white p-6 shadow-sm md:flex md:items-center md:justify-between md:gap-6">
                 <div>
                   <div className="mb-2 flex items-center gap-2">
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${closed ? "bg-slate-100 text-slate-400" : "bg-blue-50 text-seum-blue"}`}>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${closed ? "bg-slate-100 text-slate-400" : "bg-ivory text-gold-dark"}`}>
                       {c.status}
                     </span>
                     <span className="text-xs text-slate-400">정원 {c.seats}명</span>
                   </div>
-                  <p className="text-lg font-bold text-slate-800">{c.name}</p>
+                  <p className="text-lg font-bold text-ink">{c.name}</p>
                   <p className="mt-1 text-sm text-slate-500">{c.period}</p>
                   <p className="text-sm text-slate-500">{c.time}</p>
                   <p className="text-sm text-slate-500">{c.teacher}</p>
@@ -117,7 +117,7 @@ export default function OnlineEnroll() {
                     type="button"
                     disabled={closed}
                     onClick={() => apply(c)}
-                    className="w-full rounded-lg bg-seum-blue px-8 py-3 text-sm font-bold text-white hover:bg-[#2a63c4] disabled:bg-slate-300 md:w-auto"
+                    className="w-full rounded-lg bg-gold px-8 py-3 text-sm font-bold text-seum-navy hover:bg-[#d4bf96] disabled:bg-slate-300 md:w-auto"
                   >
                     {closed ? "마감되었습니다" : "수강신청 하기"}
                   </button>

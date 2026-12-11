@@ -278,13 +278,13 @@ export default function InquiryChatWidget({ open, onClose }) {
           <div>
             <label className="mb-1 block text-xs font-medium text-slate-500">닉네임 <span className="text-red-500">*</span></label>
             <input value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder="예: 스피치왕"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue" />
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gold" />
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-slate-500">숫자 4자리 <span className="text-red-500">*</span></label>
             <input value={last4} onChange={(e) => setLast4(e.target.value.replace(/\D/g, "").slice(0, 4))}
               placeholder="연락처 뒷 4자리" inputMode="numeric" maxLength={4}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue" />
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gold" />
             <p className="mt-1 text-[11px] text-slate-400">본인 확인용이에요. 연락처 뒷자리를 추천드려요.</p>
           </div>
           <div>
@@ -292,27 +292,27 @@ export default function InquiryChatWidget({ open, onClose }) {
             <div className="flex flex-wrap gap-1.5">
               {CATEGORIES.map((c) => (
                 <button key={c.key} type="button" onClick={() => setCategory(c.key)}
-                  className={`rounded-full border px-3 py-1.5 text-xs transition ${category === c.key ? "border-seum-blue bg-blue-50 text-seum-blue" : "border-slate-300 text-slate-500 hover:bg-slate-50"}`}>
+                  className={`rounded-full border px-3 py-1.5 text-xs transition ${category === c.key ? "border-gold bg-ivory text-gold-dark" : "border-slate-300 text-slate-500 hover:bg-ivory"}`}>
                   {c.label}
                 </button>
               ))}
             </div>
           </div>
           <button onClick={startChat} disabled={starting}
-            className="w-full rounded-lg bg-seum-blue py-2.5 text-sm font-bold text-white hover:bg-[#2a63c4] disabled:opacity-60">
+            className="w-full rounded-lg bg-gold py-2.5 text-sm font-bold text-seum-navy hover:bg-[#d4bf96] disabled:opacity-60">
             {starting ? "연결 중..." : "1:1 상담 시작하기"}
           </button>
         </div>
       ) : (
         /* 채팅 */
         <>
-          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-slate-50 p-3">
+          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-ivory p-3">
             {messages.map((m) => {
               const mine = m.sender === "visitor";
               return (
                 <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                   <div className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${
-                    mine ? "rounded-br-sm bg-seum-blue text-white" : "rounded-bl-sm bg-white text-slate-700 shadow-sm"
+                    mine ? "rounded-br-sm bg-gold text-seum-navy" : "rounded-bl-sm bg-white text-slate-700 shadow-sm"
                   }`}>
                     {m.content}
                   </div>
@@ -322,17 +322,17 @@ export default function InquiryChatWidget({ open, onClose }) {
 
             {/* 상담원 추가정보 요청 카드 */}
             {infoRequested && !infoSubmitted ? (
-              <div className="rounded-xl border border-seum-blue/30 bg-white p-3 shadow-sm">
+              <div className="rounded-xl border border-gold/30 bg-white p-3 shadow-sm">
                 <p className="mb-2 text-sm font-bold text-seum-navy">📩 상담 안내를 위한 정보 입력</p>
                 <div className="space-y-2">
                   <input value={vName} onChange={(e) => setVName(e.target.value)} placeholder="이름 *"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue" />
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gold" />
                   <input value={vPhone} onChange={(e) => setVPhone(e.target.value)} placeholder="연락처 * (010-0000-0000)" inputMode="tel"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue" />
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gold" />
                   <input value={vEmail} onChange={(e) => setVEmail(e.target.value)} placeholder="이메일 (선택)" inputMode="email"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue" />
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gold" />
                   <button onClick={submitInfo} disabled={savingInfo}
-                    className="w-full rounded-lg bg-seum-blue py-2 text-sm font-bold text-white hover:bg-[#2a63c4] disabled:opacity-60">
+                    className="w-full rounded-lg bg-gold py-2 text-sm font-bold text-seum-navy hover:bg-[#d4bf96] disabled:opacity-60">
                     {savingInfo ? "저장 중..." : "정보 남기기"}
                   </button>
                 </div>
@@ -358,10 +358,10 @@ export default function InquiryChatWidget({ open, onClose }) {
               rows={1}
               placeholder="메시지를 입력하세요..."
               disabled={!inquiryId}
-              className="max-h-24 flex-1 resize-none rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-seum-blue disabled:bg-slate-100"
+              className="max-h-24 flex-1 resize-none rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-gold disabled:bg-slate-100"
             />
             <button onClick={send} disabled={sending || !input.trim() || !inquiryId}
-              className="rounded-lg bg-seum-blue px-4 py-2 text-sm font-bold text-white hover:bg-[#2a63c4] disabled:opacity-60">
+              className="rounded-lg bg-gold px-4 py-2 text-sm font-bold text-seum-navy hover:bg-[#d4bf96] disabled:opacity-60">
               전송
             </button>
           </div>

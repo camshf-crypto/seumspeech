@@ -26,52 +26,48 @@ export default function InterviewHeader() {
 
   return (
     <header
-      className="fixed left-0 top-0 z-40 w-full bg-white shadow-sm"
+      className="fixed left-0 top-0 z-40 w-full bg-white"
       onMouseLeave={() => setHovered(false)}
     >
-      {/* 윗줄: 스피치 배너 + 로고 + 로그인 */}
-      <div className="mx-auto flex h-20 max-w-5xl items-center justify-between px-6">
-        {/* 스피치 교육과정 바로가기 배너 (왼쪽, 데스크탑) */}
+      {/* ───── 윗줄: 면접 바로가기 + 로고 + 로그인 ───── */}
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-[76px] md:px-8">
         <button
           onClick={() => go("/home")}
-          className="hidden flex-shrink-0 items-center gap-3 transition hover:opacity-80 lg:ml-11 lg:flex"
+          className="hidden text-[13px] font-semibold text-seum-navy transition hover:text-gold-dark md:block"
         >
-          <span className="text-left leading-tight">
-            <span className="block text-[15px] font-extrabold text-seum-blue">스피치 교육과정</span>
-            <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">바로가기 <span className="text-sm">→</span></span>
-          </span>
+          스피치 교육과정 바로가기 ↗
         </button>
 
-        {/* 로고 (가운데) — 이미지 한 장만 표시. 없을 때만 글자로 대체 */}
-        <button onClick={() => go("/interview")} className="flex flex-shrink-0 items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:transform">
+        {/* 로고 (가운데) */}
+        <button onClick={() => go("/interview")} className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
           {logo ? (
-            <img src={logo} alt="세움면접" className="h-14 w-auto object-contain" />
+            <img src={logo} alt="세움면접" className="h-10 w-auto object-contain md:h-14" />
           ) : (
             <span className="text-xl font-bold text-seum-navy">세움면접</span>
           )}
         </button>
 
         {/* 오른쪽: 로그인 (데스크탑) */}
-        <div className="hidden flex-shrink-0 items-center gap-5 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           {user ? (
-            <div className="flex items-center gap-2">
+            <>
               <button
                 onClick={() => go(myPath)}
-                className="rounded-lg bg-seum-navy px-3 py-2 text-sm font-bold text-white hover:bg-[#24386f]"
+                className="bg-seum-navy px-3.5 py-2 text-[13px] font-bold text-white hover:bg-deep"
               >
                 {role === "master" ? "관리자" : role === "teacher" ? "강사실" : "내 강의실"}
               </button>
               <button
                 onClick={handleLogout}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-500 hover:bg-slate-50"
+                className="border border-slate-300 px-3.5 py-2 text-[13px] font-medium text-slate-500 hover:border-seum-navy hover:text-seum-navy"
               >
                 로그아웃
               </button>
-            </div>
+            </>
           ) : (
             <button
               onClick={() => go("/login")}
-              className="rounded-lg border border-seum-blue px-4 py-2 text-sm font-bold text-seum-blue hover:bg-seum-blue hover:text-white"
+              className="border border-seum-navy px-4 py-2 text-[13px] font-bold text-seum-navy hover:bg-seum-navy hover:text-white"
             >
               로그인
             </button>
@@ -85,25 +81,22 @@ export default function InterviewHeader() {
           onClick={() => setMobileOpen((v) => !v)}
         >
           <div className="space-y-1.5">
-            <span className="block h-0.5 w-6 bg-slate-800" />
-            <span className="block h-0.5 w-6 bg-slate-800" />
-            <span className="block h-0.5 w-6 bg-slate-800" />
+            <span className="block h-0.5 w-6 bg-seum-navy" />
+            <span className="block h-0.5 w-6 bg-seum-navy" />
+            <span className="block h-0.5 w-6 bg-seum-navy" />
           </div>
         </button>
       </div>
 
-      {/* 아랫줄: 메뉴 (데스크탑) */}
-      <nav
-        className="hidden border-t border-slate-100 md:block"
-        onMouseEnter={() => setHovered(true)}
-      >
-        <div className="mx-auto flex h-14 max-w-5xl items-stretch justify-center px-6">
-          {ITV_NAV.map((m, idx) => (
+      {/* ───── 아랫줄: 남색 메뉴 (데스크탑) ───── */}
+      <nav className="hidden bg-seum-navy md:block" onMouseEnter={() => setHovered(true)}>
+        <div className="mx-auto grid h-12 max-w-6xl px-8" style={{ gridTemplateColumns: `repeat(${ITV_NAV.length}, 1fr)` }}>
+          {ITV_NAV.map((m) => (
             <button
               key={m.label}
               onClick={() => go(m.href)}
-              className={`flex flex-1 items-center justify-center whitespace-nowrap px-3 text-[15px] font-semibold text-slate-700 transition-colors hover:text-seum-blue ${
-                idx !== 0 ? "border-l border-slate-100" : ""
+              className={`whitespace-nowrap text-[15px] font-semibold transition-colors ${
+                m.label === "시그니처" ? "text-gold" : "text-white hover:text-gold"
               }`}
             >
               {m.label}
@@ -114,24 +107,24 @@ export default function InterviewHeader() {
 
       {/* 대형 드롭다운 (데스크탑) */}
       <div
-        className={`hidden overflow-hidden border-t border-slate-100 bg-white text-slate-700 shadow-lg transition-all duration-300 ease-out md:block ${
-          hovered ? "max-h-[440px] opacity-100" : "pointer-events-none max-h-0 opacity-0"
+        className={`hidden overflow-hidden border-b border-[#e7e7e7] bg-white shadow-sm transition-all duration-300 ease-out md:block ${
+          hovered ? "max-h-[400px] opacity-100" : "pointer-events-none max-h-0 opacity-0"
         }`}
         onMouseEnter={() => setHovered(true)}
       >
-        <div className="mx-auto flex max-w-5xl justify-center px-6 pb-10 pt-8">
+        <div className="mx-auto grid max-w-6xl px-8 py-6" style={{ gridTemplateColumns: `repeat(${ITV_NAV.length}, 1fr)` }}>
           {ITV_NAV.map((m, idx) => (
             <ul
               key={m.label}
-              className={`flex flex-1 flex-col items-center gap-5 px-3 ${
-                idx !== 0 ? "border-l border-slate-200" : ""
-              }`}
+              className={`flex flex-col items-center gap-3 ${idx < ITV_NAV.length - 1 ? "border-r border-[#eee]" : ""}`}
             >
               {m.sub?.map((s) => (
                 <li key={s.label}>
                   <button
                     onClick={() => go(s.href)}
-                    className="whitespace-nowrap text-[15px] font-medium text-slate-600 transition-colors hover:text-seum-blue"
+                    className={`whitespace-nowrap text-[13px] transition hover:font-bold hover:text-seum-navy hover:underline hover:underline-offset-4 ${
+                      s.label === "말하기 체질진단" ? "font-bold text-gold-dark" : "text-slate-600"
+                    } ${s.href === "#" ? "cursor-default opacity-50 hover:no-underline" : ""}`}
                   >
                     {s.label}
                   </button>
@@ -144,39 +137,34 @@ export default function InterviewHeader() {
 
       {/* 모바일 메뉴 */}
       {mobileOpen && (
-        <nav className="border-t border-slate-100 bg-white md:hidden">
-          {/* 스피치 교육과정 바로가기 (맨 위) */}
+        <nav className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-slate-100 bg-white md:hidden">
           <button
             onClick={() => go("/home")}
-            className="block w-full border-b border-slate-50 px-5 py-3.5 text-left text-sm font-bold text-seum-blue"
+            className="block w-full border-b border-slate-100 bg-ivory px-5 py-3.5 text-left text-sm font-bold text-seum-navy"
           >
-            스피치 교육과정 바로가기 →
+            스피치 교육과정 바로가기 ↗
           </button>
 
           {ITV_NAV.map((m, i) => (
-            <div key={m.label} className="border-b border-slate-50">
+            <div key={m.label} className="border-b border-slate-100">
               <button
-                onClick={() =>
-                  m.sub && m.sub.length > 0
-                    ? setMobileSub(mobileSub === i ? null : i)
-                    : go(m.href)
-                }
-                className="flex w-full items-center justify-between px-5 py-3.5 text-sm font-semibold text-slate-700"
+                onClick={() => setMobileSub(mobileSub === i ? null : i)}
+                className={`flex w-full items-center justify-between px-5 py-3.5 text-sm font-semibold ${
+                  m.label === "시그니처" ? "text-gold-dark" : "text-seum-navy"
+                }`}
               >
                 {m.label}
-                {m.sub && m.sub.length > 0 && (
-                  <svg viewBox="0 0 24 24" className={`h-4 w-4 transition ${mobileSub === i ? "rotate-180" : ""}`} fill="none">
-                    <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
+                <svg viewBox="0 0 24 24" className={`h-4 w-4 transition ${mobileSub === i ? "rotate-180" : ""}`} fill="none">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </button>
-              {mobileSub === i && m.sub && m.sub.length > 0 && (
-                <ul className="bg-slate-50 pb-2">
-                  {m.sub.map((s) => (
+              {mobileSub === i && (
+                <ul className="bg-ivory pb-2">
+                  {m.sub?.map((s) => (
                     <li key={s.label}>
                       <button
                         onClick={() => go(s.href)}
-                        className="block w-full px-8 py-2.5 text-left text-sm text-slate-500"
+                        className={`block w-full px-8 py-2.5 text-left text-sm ${s.href === "#" ? "text-slate-300" : "text-slate-600"}`}
                       >
                         {s.label}
                       </button>
@@ -187,27 +175,20 @@ export default function InterviewHeader() {
             </div>
           ))}
 
-          {/* 모바일 로그인 영역 */}
           {user ? (
             <>
               <button
                 onClick={() => go(myPath)}
-                className="block w-full border-b border-slate-50 px-5 py-3.5 text-left text-sm font-bold text-seum-blue"
+                className="block w-full border-b border-slate-100 px-5 py-3.5 text-left text-sm font-bold text-seum-navy"
               >
                 {role === "master" ? "관리자" : role === "teacher" ? "강사실" : "내 강의실"}
               </button>
-              <button
-                onClick={handleLogout}
-                className="block w-full px-5 py-3.5 text-left text-sm font-medium text-slate-500"
-              >
+              <button onClick={handleLogout} className="block w-full px-5 py-3.5 text-left text-sm font-medium text-slate-500">
                 로그아웃
               </button>
             </>
           ) : (
-            <button
-              onClick={() => go("/login")}
-              className="block w-full px-5 py-3.5 text-left text-sm font-bold text-seum-blue"
-            >
+            <button onClick={() => go("/login")} className="block w-full px-5 py-3.5 text-left text-sm font-bold text-seum-navy">
               로그인
             </button>
           )}

@@ -2,10 +2,10 @@ export default function Quote() {
   return (
     <section className="bg-[#f5f4f0] py-24 text-center">
       <div className="mx-auto max-w-3xl px-6">
-        <p className="text-2xl font-bold leading-relaxed text-slate-800 md:text-3xl">
+        <p className="text-2xl font-bold leading-relaxed text-ink md:text-3xl">
           “말을 잘 못해서 고민이신가요?
           <br />
-          그동안 <span className="text-seum-blue">스피치</span>를 제대로 배울 기회가 없었던 것입니다.”
+          그동안 <span className="text-gold-dark">스피치</span>를 제대로 배울 기회가 없었던 것입니다.”
         </p>
         <div className="mx-auto my-8 h-px w-16 bg-slate-300" />
         <p className="leading-relaxed text-slate-500">

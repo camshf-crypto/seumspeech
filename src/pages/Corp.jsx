@@ -1,3 +1,4 @@
+import { PageHero } from "../components/v9";
 import { CORP, LINKS } from "../config";
 import { useSiteImages } from "../lib/useSiteImage";
 
@@ -20,19 +21,17 @@ export default function Corp() {
   });
 
   return (
-    <div className="bg-white pt-16">
-      <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-800">기업 강의</h1>
-      </div>
+    <div className="bg-white">
+      <PageHero compact title="기업 강의" />
 
       <section className="py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-            기업교육 <span className="text-seum-blue">과정</span>
+          <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+            기업교육 <span className="text-gold-dark">과정</span>
           </h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
             {C.courses.map((c, i) => (
-              <div key={i} className="flex items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-6 text-center text-sm font-semibold text-slate-700 shadow-sm transition hover:border-seum-blue hover:text-seum-blue">
+              <div key={i} className="flex items-center justify-center rounded-2xl border border-slate-100 bg-white px-4 py-6 text-center text-sm font-semibold text-slate-700 shadow-sm transition hover:border-gold hover:text-gold-dark">
                 {c}
               </div>
             ))}
@@ -40,10 +39,10 @@ export default function Corp() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="mb-4 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-            기업교육 <span className="text-seum-blue">성과</span>
+          <h2 className="mb-4 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+            기업교육 <span className="text-gold-dark">성과</span>
           </h2>
           <p className="mb-12 text-center text-slate-500">국내 유수의 기업·기관과 함께해온 세움스피치의 교육 경험입니다.</p>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -85,16 +84,16 @@ export default function Corp() {
 
       <section className="py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="mb-14 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-            출강 <span className="text-seum-blue">프로세스</span>
+          <h2 className="mb-14 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+            출강 <span className="text-gold-dark">프로세스</span>
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {C.process.map((p, i) => (
-              <div key={i} className="relative rounded-2xl bg-slate-50 p-6 text-center">
+              <div key={i} className="relative rounded-2xl bg-ivory p-6 text-center">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-seum-navy text-lg font-bold text-white">
                   {i + 1}
                 </div>
-                <h3 className="mb-2 text-lg font-bold text-slate-800">{p.title}</h3>
+                <h3 className="mb-2 text-lg font-bold text-ink">{p.title}</h3>
                 <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
                 {i < C.process.length - 1 && (
                   <span className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-2xl text-slate-300 lg:block">›</span>
@@ -104,7 +103,7 @@ export default function Corp() {
           </div>
 
           <div className="mt-12 text-center">
-            <button onClick={tel} className="rounded-xl bg-seum-blue px-10 py-4 text-base font-bold text-white transition hover:bg-[#2a63c4]">
+            <button onClick={tel} className="rounded-xl bg-gold px-10 py-4 text-base font-bold text-seum-navy transition hover:bg-[#d4bf96]">
               출강 문의하기
             </button>
           </div>

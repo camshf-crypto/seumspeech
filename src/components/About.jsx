@@ -45,7 +45,7 @@ function Header() {
         </a>
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((m) => (
-            <a key={m.label} href={m.href} className="text-sm font-medium text-slate-700 hover:text-seum-blue">{m.label}</a>
+            <a key={m.label} href={m.href} className="text-sm font-medium text-slate-700 hover:text-gold-dark">{m.label}</a>
           ))}
         </nav>
         <a href={`tel:${LINKS.tel}`} className="hidden items-center gap-2 md:flex">
@@ -81,13 +81,13 @@ function FloatingQuick() {
       {open ? (
         <div className="flex w-24 flex-col items-stretch overflow-hidden rounded-2xl bg-seum-navy text-white shadow-xl">
           <button onClick={() => setOpen(false)} aria-label="상담 메뉴 접기" className="flex h-8 items-center justify-center border-b border-white/10 text-white/60 hover:text-white"><Ico.close className="h-4 w-4" /></button>
-          <a href={`tel:${LINKS.tel}`} className="flex flex-col items-center gap-1 px-3 py-4 hover:bg-white/5"><Ico.phone className="h-6 w-6 text-sky-300" /><span className="text-[10px] text-white/70">상담전화</span><span className="text-center text-[11px] font-bold leading-tight">{LINKS.tel}</span></a>
+          <a href={`tel:${LINKS.tel}`} className="flex flex-col items-center gap-1 px-3 py-4 hover:bg-white/5"><Ico.phone className="h-6 w-6 text-gold" /><span className="text-[10px] text-white/70">상담전화</span><span className="text-center text-[11px] font-bold leading-tight">{LINKS.tel}</span></a>
           <a href={LINKS.kakao} className="flex flex-col items-center gap-1 border-t border-white/10 bg-[#FEE500] px-3 py-4 text-[#3b1e1e] hover:brightness-95"><Ico.kakao className="h-6 w-6" /><span className="text-[11px] font-bold">카톡상담</span></a>
-          <a href={LINKS.online} className="flex flex-col items-center gap-1 border-t border-white/10 px-3 py-4 hover:bg-white/5"><Ico.chat className="h-6 w-6 text-sky-300" /><span className="text-[11px] font-medium">온라인문의</span></a>
+          <a href={LINKS.online} className="flex flex-col items-center gap-1 border-t border-white/10 px-3 py-4 hover:bg-white/5"><Ico.chat className="h-6 w-6 text-gold" /><span className="text-[11px] font-medium">온라인문의</span></a>
           <button onClick={toTop} className="flex flex-col items-center gap-0.5 border-t border-white/10 px-3 py-3 hover:bg-white/5"><Ico.top className="h-5 w-5" /><span className="text-[10px] font-bold tracking-wider">TOP</span></button>
         </div>
       ) : (
-        <button onClick={() => setOpen(true)} aria-label="상담 메뉴 열기" className="flex h-14 w-14 flex-col items-center justify-center rounded-full bg-seum-navy text-white shadow-xl hover:bg-[#24386f]"><Ico.chat className="h-6 w-6 text-sky-300" /><span className="text-[9px] font-bold">상담</span></button>
+        <button onClick={() => setOpen(true)} aria-label="상담 메뉴 열기" className="flex h-14 w-14 flex-col items-center justify-center rounded-full bg-seum-navy text-white shadow-xl hover:bg-deep"><Ico.chat className="h-6 w-6 text-gold" /><span className="text-[9px] font-bold">상담</span></button>
       )}
     </div>
   );
@@ -105,7 +105,7 @@ function SubDropdown({ current = "세움스피치학원", items = ["세움스피
         </button>
         {open && (
           <ul className="absolute z-10 mt-1 w-full rounded-md border border-slate-200 bg-white shadow-lg">
-            {items.map((it) => (<li key={it}><a href="#" className="block px-3 py-2.5 text-sm text-slate-600 hover:bg-slate-50">{it}</a></li>))}
+            {items.map((it) => (<li key={it}><a href="#" className="block px-3 py-2.5 text-sm text-slate-600 hover:bg-ivory">{it}</a></li>))}
           </ul>
         )}
       </div>
@@ -120,12 +120,12 @@ function Greeting() {
       <div className="mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-2">
         <div>
           <p className="mb-1 text-sm font-medium text-slate-400">세움스피치학원</p>
-          <h1 className="mb-8 text-3xl font-extrabold text-slate-800 md:text-4xl">“Definite Change<br className="hidden md:block" /> and Pleasure”</h1>
+          <h1 className="mb-8 text-3xl font-extrabold text-ink md:text-4xl">“Definite Change<br className="hidden md:block" /> and Pleasure”</h1>
           <div className="space-y-4 text-sm leading-relaxed text-slate-600">
             <p>안녕하세요.<br />세움스피치학원 원장 김지윤입니다.</p>
             <p>그동안 교육을 하며 수없이 많은 분들이 변화하는 모습을 보았습니다.</p>
             <p>세움스피치학원는 전 국민이 말을 잘하는 그 날까지라는 모토로 교육을 진행하고 있습니다.</p>
-            <p>앞으로도 세움스피치학원는 발표불안으로 고민하시는 분들의 마음을 견고하게 세우고, 공식석상에만 가면 머리 속이 하얘지는 분들의 <strong className="text-slate-800">논리를 탄탄하게 세우며</strong>, 승진을 앞둔 분들이나 중요한 면접을 앞둔 여러분의 <strong className="text-slate-800">자리를 높일 수 있도록</strong> 끊임없이 연구하고 교육할 것입니다.</p>
+            <p>앞으로도 세움스피치학원는 발표불안으로 고민하시는 분들의 마음을 견고하게 세우고, 공식석상에만 가면 머리 속이 하얘지는 분들의 <strong className="text-ink">논리를 탄탄하게 세우며</strong>, 승진을 앞둔 분들이나 중요한 면접을 앞둔 여러분의 <strong className="text-ink">자리를 높일 수 있도록</strong> 끊임없이 연구하고 교육할 것입니다.</p>
             <p>자신 있고 당당한 말하기로부터 당신도 인생의 주인공이 될 수 있습니다.<br />확실한 변화의 시작 세움스피치학원와 함께 하세요.<br />당신도 할 수 있습니다.</p>
           </div>
         </div>
@@ -161,15 +161,15 @@ function Promises() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-4xl px-6">
-        <h2 className="mb-14 text-center text-2xl font-bold text-slate-800 md:text-3xl">세움스피치학원가 드리는 약속</h2>
+        <h2 className="mb-14 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">세움스피치학원가 드리는 약속</h2>
         <div className="divide-y divide-slate-100">
           {PROMISES.map((p, i) => {
             const Icon = p.icon;
             return (
               <div key={i} className="flex items-start gap-6 py-8">
-                <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-slate-50 text-seum-blue"><Icon className="h-8 w-8" /></div>
+                <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-ivory text-gold-dark"><Icon className="h-8 w-8" /></div>
                 <div>
-                  <h3 className="mb-2 text-lg font-bold text-slate-800">{p.title}</h3>
+                  <h3 className="mb-2 text-lg font-bold text-ink">{p.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-500">{p.desc}</p>
                 </div>
               </div>

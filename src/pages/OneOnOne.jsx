@@ -1,3 +1,4 @@
+import { PageHero } from "../components/v9";
 import { ONEONONE, LINKS } from "../config";
 
 const TargetIcons = [
@@ -14,34 +15,32 @@ export default function OneOnOne() {
   const enroll = () => (window.location.href = LINKS.enroll);
 
   return (
-    <div className="bg-white pt-16">
-      <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-800">1:1 과정</h1>
-      </div>
+    <div className="bg-white">
+      <PageHero compact title="1:1 과정" />
 
       <section className="py-20">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="mb-6 text-2xl font-bold text-slate-800">
-            1:1 과정<span className="text-seum-blue">이란?</span>
+          <h2 className="mb-6 text-2xl font-bold text-ink">
+            1:1 과정<span className="text-gold-dark">이란?</span>
           </h2>
           <p className="leading-relaxed text-slate-600">{O.intro}</p>
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20">
+      <section className="bg-ivory py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-            1:1 과정 <span className="text-seum-blue">교육 대상</span>
+          <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+            1:1 과정 <span className="text-gold-dark">교육 대상</span>
           </h2>
           <div className="grid grid-cols-2 gap-5 md:grid-cols-5">
             {O.targets.map((t, i) => {
               const Icon = TargetIcons[i] || TargetIcons[0];
               return (
                 <div key={i} className="rounded-2xl bg-white p-6 text-center shadow-sm">
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-seum-blue/10 text-seum-blue">
+                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold/10 text-gold-dark">
                     <Icon className="h-7 w-7" />
                   </div>
-                  <h3 className="mb-2 font-bold text-slate-800">{t.title}</h3>
+                  <h3 className="mb-2 font-bold text-ink">{t.title}</h3>
                   <p className="text-xs leading-relaxed text-slate-500">{t.desc}</p>
                 </div>
               );
@@ -52,8 +51,8 @@ export default function OneOnOne() {
 
       <section className="py-20">
         <div className="mx-auto max-w-4xl px-6">
-          <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-            1:1 과정 <span className="text-seum-blue">커리큘럼</span>
+          <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+            1:1 과정 <span className="text-gold-dark">커리큘럼</span>
           </h2>
           <div className="space-y-4">
             {O.curriculum.map((c, i) => (
@@ -62,12 +61,12 @@ export default function OneOnOne() {
                   <span className="flex h-10 w-14 items-center justify-center rounded-lg bg-seum-navy text-sm font-bold text-white">
                     {c.step}
                   </span>
-                  <h3 className="text-lg font-bold text-slate-800">{c.title}</h3>
+                  <h3 className="text-lg font-bold text-ink">{c.title}</h3>
                 </div>
                 <ul className="flex flex-1 flex-wrap gap-x-5 gap-y-2">
                   {c.points.map((p, j) => (
                     <li key={j} className="flex items-center gap-1.5 text-sm text-slate-600">
-                      <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-seum-blue" />
+                      <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gold" />
                       {p}
                     </li>
                   ))}
@@ -82,13 +81,13 @@ export default function OneOnOne() {
         <div className="mx-auto max-w-5xl px-6">
           <div className="mb-12 text-center text-white">
             <h2 className="mb-3 text-2xl font-bold md:text-3xl">1:1 개인지도 프로그램</h2>
-            <p className="text-sky-200">효과를 높이는 밀착 코칭 수업</p>
+            <p className="text-gold">효과를 높이는 밀착 코칭 수업</p>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {O.features.map((f, i) => (
               <div key={i} className="rounded-2xl bg-white/5 p-6 backdrop-blur">
-                <span className="text-2xl font-extrabold text-sky-300">{f.no}.</span>
+                <span className="text-2xl font-extrabold text-gold">{f.no}.</span>
                 <h3 className="mb-2 mt-3 text-lg font-bold text-white">{f.title}</h3>
                 <p className="text-sm leading-relaxed text-white/60">{f.desc}</p>
               </div>
@@ -99,7 +98,7 @@ export default function OneOnOne() {
             <button onClick={tel} className="rounded-xl border border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10">
               상담 문의 바로가기
             </button>
-            <button onClick={enroll} className="rounded-xl bg-seum-blue px-8 py-3.5 text-sm font-bold text-white hover:bg-[#2a63c4]">
+            <button onClick={enroll} className="rounded-xl bg-gold px-8 py-3.5 text-sm font-bold text-seum-navy hover:bg-[#d4bf96]">
               수강신청 바로가기
             </button>
           </div>

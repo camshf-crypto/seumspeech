@@ -13,9 +13,9 @@ export default function YoutubeSlider() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="mb-2 text-center text-sm text-slate-400">SEUM SPEECH TV</p>
-        <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-          영상으로 만나는 <span className="text-seum-blue">세움스피치학원</span>
+        <span className="mx-auto mb-5 block h-px w-12 bg-gold" />
+        <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+          영상으로 만나는 <span className="text-gold-dark">세움스피치학원</span>
         </h2>
 
         <div className="relative">
@@ -23,7 +23,7 @@ export default function YoutubeSlider() {
             onClick={prev}
             disabled={start === 0}
             aria-label="이전"
-            className="absolute -left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
+            className="absolute -left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5 text-slate-700" fill="none">
               <path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -79,7 +79,7 @@ export default function YoutubeSlider() {
             onClick={next}
             disabled={start >= maxStart}
             aria-label="다음"
-            className="absolute -right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
+            className="absolute -right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5 text-slate-700" fill="none">
               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

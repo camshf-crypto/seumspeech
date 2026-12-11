@@ -6,7 +6,7 @@ export default function InterviewCourses() {
   const go = () => { window.location.href = "/consult"; };
 
   return (
-    <section className="bg-slate-50 py-20">
+    <section className="bg-ivory py-20">
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center">
           <h2 className="mt-2 text-2xl font-black text-seum-navy sm:text-3xl">면접 교육과정</h2>
@@ -28,7 +28,7 @@ export default function InterviewCourses() {
                 <span
                   className={`rounded-md px-2.5 py-1 text-[11px] font-bold ${
                     c.type === "group"
-                      ? "bg-seum-blue/10 text-seum-blue"
+                      ? "bg-gold/10 text-gold-dark"
                       : "bg-amber-100 text-amber-700"
                   }`}
                 >
@@ -46,7 +46,7 @@ export default function InterviewCourses() {
 
               <button
                 onClick={go}
-                className="mt-5 rounded-xl bg-seum-navy py-2.5 text-sm font-bold text-white transition hover:bg-[#24386f]"
+                className="mt-5 rounded-xl bg-seum-navy py-2.5 text-sm font-bold text-white transition hover:bg-deep"
               >
                 상담 신청하기
               </button>

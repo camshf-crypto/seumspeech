@@ -36,9 +36,9 @@ export default function Gallery() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <p className="mb-2 text-center text-sm text-slate-400">SEUM SPEECH CLASS</p>
-        <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
-          생생한 <span className="text-seum-blue">교육 현장</span>
+        <span className="mx-auto mb-5 block h-px w-12 bg-gold" />
+        <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
+          생생한 <span className="text-gold-dark">교육 현장</span>
         </h2>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">

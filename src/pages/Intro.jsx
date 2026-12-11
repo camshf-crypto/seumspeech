@@ -16,7 +16,7 @@ const ONLINE_DEFAULT = {
 const TONES = {
   speech: {
     overlay: "bg-gradient-to-b from-slate-700/70 to-seum-navy/80",
-    accent: "text-sky-300",
+    accent: "text-gold",
     fallback: "bg-slate-500",
   },
   interview: {

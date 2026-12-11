@@ -1,3 +1,4 @@
+import { PageHero } from "../../components/v9";
 import { ITV_ABOUT } from "../../interviewConfig";
 import { useSiteImage } from "../../lib/useSiteImage";
 
@@ -8,14 +9,12 @@ export default function InterviewAbout() {
   return (
     <div className="bg-white">
       {/* ───── 상단 타이틀 ───── */}
-      <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-800">세움면접 소개</h1>
-      </div>
+      <PageHero compact title="세움면접 소개" />
 
       {/* ───── 합격률 강조 배너 ───── */}
       <section className="bg-seum-navy py-16">
         <div className="mx-auto max-w-4xl px-6 text-center text-white">
-          <p className="text-sm font-bold tracking-widest text-seum-blue">{ITV_ABOUT.slogan}</p>
+          <p className="text-sm font-bold tracking-widest text-gold-dark">{ITV_ABOUT.slogan}</p>
           <div className="mt-5 flex items-center justify-center gap-3">
             <span className="text-5xl font-black sm:text-6xl">{ITV_ABOUT.passRate}</span>
           </div>
@@ -37,14 +36,14 @@ export default function InterviewAbout() {
               )}
             </div>
             <div>
-              <p className="text-sm font-bold text-seum-blue">세움면접</p>
+              <p className="text-sm font-bold text-gold-dark">세움면접</p>
               <h2 className="mt-2 text-2xl font-extrabold text-seum-navy">합격에는 이유가 있습니다</h2>
               <div className="mt-6 space-y-4">
                 {ITV_ABOUT.greeting.map((g, i) => (
                   <p key={i} className="text-sm leading-relaxed text-slate-600 sm:text-base">{g}</p>
                 ))}
               </div>
-              <div className="mt-8 rounded-2xl border-l-4 border-seum-blue bg-slate-50 p-6">
+              <div className="mt-8 rounded-2xl border-l-4 border-gold bg-ivory p-6">
                 <p className="text-base font-bold text-seum-navy">"{ITV_ABOUT.quote}"</p>
                 <p className="mt-2 text-sm text-slate-400">- 세움면접 -</p>
               </div>
@@ -54,12 +53,12 @@ export default function InterviewAbout() {
       </section>
 
       {/* ───── 통계 ───── */}
-      <section className="bg-slate-50 py-16">
+      <section className="bg-ivory py-16">
         <div className="mx-auto max-w-5xl px-6">
           <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {ITV_ABOUT.stats.map((s, i) => (
               <div key={i} className="rounded-2xl bg-white p-7 text-center shadow-sm">
-                <p className="text-2xl font-black text-seum-blue sm:text-3xl">{s.num}</p>
+                <p className="text-2xl font-black text-gold-dark sm:text-3xl">{s.num}</p>
                 <p className="mt-2 text-sm font-semibold text-slate-500">{s.label}</p>
               </div>
             ))}
@@ -77,7 +76,7 @@ export default function InterviewAbout() {
             {ITV_ABOUT.promises.map((p, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-slate-100 bg-slate-50 p-7 transition hover:border-seum-blue hover:bg-white hover:shadow-lg"
+                className="rounded-2xl border border-slate-100 bg-ivory p-7 transition hover:border-gold hover:bg-white hover:shadow-lg"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-seum-navy text-base font-black text-white">
                   {String(i + 1).padStart(2, "0")}
@@ -99,7 +98,7 @@ export default function InterviewAbout() {
           </p>
           <button
             onClick={() => go("/consult")}
-            className="mt-8 rounded-xl bg-white px-8 py-4 text-base font-bold text-seum-navy shadow-lg transition hover:bg-slate-100"
+            className="mt-8 rounded-xl bg-gold px-8 py-4 text-base font-bold text-seum-navy transition hover:bg-[#d4bf96]"
           >
             무료 상담 신청하기
           </button>

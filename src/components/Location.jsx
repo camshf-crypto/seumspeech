@@ -1,3 +1,4 @@
+import { PageHero } from "./v9";
 import { useEffect, useState } from "react";
 import { LOCATION } from "../config";
 import { supabase } from "../lib/supabase";
@@ -27,10 +28,8 @@ export default function LocationPage() {
   }, []);
 
   return (
-    <div className="bg-white pt-16">
-      <div className="border-b border-slate-100 bg-slate-50 py-12 text-center">
-        <h1 className="mt-2 text-3xl font-extrabold text-slate-800">오시는 길</h1>
-      </div>
+    <div className="bg-white">
+      <PageHero compact title="오시는 길" />
 
       <section className="py-16">
         <div className="mx-auto max-w-5xl space-y-20 px-6">
@@ -40,7 +39,7 @@ export default function LocationPage() {
 
             return (
               <div key={idx}>
-                <h2 className="mb-6 text-2xl font-bold text-slate-800">{L.branchName}</h2>
+                <h2 className="mb-6 text-2xl font-bold text-ink">{L.branchName}</h2>
 
                 <div className="overflow-hidden rounded-2xl shadow-sm">
                   <iframe
@@ -53,20 +52,20 @@ export default function LocationPage() {
 
                 <div className="mt-8 overflow-hidden rounded-2xl border border-slate-100">
                   <div className="grid grid-cols-[120px_1fr] border-b border-slate-100">
-                    <div className="bg-slate-50 px-5 py-4 text-sm font-bold text-slate-500">주소</div>
+                    <div className="bg-ivory px-5 py-4 text-sm font-bold text-slate-500">주소</div>
                     <div className="px-5 py-4 text-sm text-slate-700">{L.addr}</div>
                   </div>
                   <div className={`grid grid-cols-[120px_1fr] ${L.directions?.length ? "border-b border-slate-100" : ""}`}>
-                    <div className="bg-slate-50 px-5 py-4 text-sm font-bold text-slate-500">대표번호</div>
+                    <div className="bg-ivory px-5 py-4 text-sm font-bold text-slate-500">대표번호</div>
                     <div className="px-5 py-4 text-sm text-slate-700">{L.tel}</div>
                   </div>
                   {L.directions?.length > 0 && (
                   <div className="grid grid-cols-[120px_1fr]">
-                    <div className="bg-slate-50 px-5 py-4 text-sm font-bold text-slate-500">찾아오시는 방법</div>
+                    <div className="bg-ivory px-5 py-4 text-sm font-bold text-slate-500">찾아오시는 방법</div>
                     <div className="space-y-3 px-5 py-4">
                       {L.directions.map((d, i) => (
                         <div key={i} className="text-sm">
-                          <span className="mr-2 inline-block rounded bg-seum-blue/10 px-2 py-0.5 text-xs font-bold text-seum-blue">
+                          <span className="mr-2 inline-block rounded bg-gold/10 px-2 py-0.5 text-xs font-bold text-gold-dark">
                             {d.type}
                           </span>
                           <span className="text-slate-700">{d.desc}</span>

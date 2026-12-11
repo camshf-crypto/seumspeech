@@ -1,83 +1,44 @@
-import { useSiteImage } from "../../lib/useSiteImage";
+import { Link } from "react-router-dom";
 import { ITV_HERO } from "../../interviewConfig";
+import { PageHero } from "../v9";
 
-// 첫 화면 아래 동그란 과정 칩 — 누르면 해당 면접 페이지로 간다
-const HERO_CHIPS = [
-  { label: "공무원면접", href: "/interview/public" },
-  { label: "공기업면접", href: "/interview/company" },
-  { label: "경력직·임원면접", href: "/interview/career" },
+// 면접 사이트 첫 화면 (리뉴얼 시안 디자인)
+// 오른쪽 박스의 면접 분야를 누르면 해당 면접 페이지로 간다
+const HERO_FIELDS = [
+  { k: "01", label: "공무원 면접", href: "/interview/public" },
+  { k: "02", label: "공기업 면접", href: "/interview/company" },
+  { k: "03", label: "경력직·임원 면접", href: "/interview/career" },
 ];
 
 export default function InterviewHero() {
-  const heroBg = useSiteImage("interview_heroBg");
-
-  const go = (url) => {
-    window.location.href = url;
-  };
+  const aside = (
+    <div className="grid grid-cols-3 gap-2 border border-gold/40 p-3 md:grid-cols-1 md:gap-0 md:p-8">
+      {HERO_FIELDS.map((f, i) => (
+        <Link
+          key={f.href}
+          to={f.href}
+          className={`group block p-2 md:px-0 md:py-4 ${i < HERO_FIELDS.length - 1 ? "md:border-b md:border-white/20" : ""}`}
+        >
+          <small className="block text-[11px] font-semibold text-gold">{f.k}</small>
+          <span className="mt-1 flex items-center justify-between text-sm font-semibold md:text-2xl">
+            {f.label}
+            <span className="hidden text-base text-gold transition group-hover:translate-x-1 md:inline">→</span>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
 
   return (
-    <section className="relative overflow-hidden bg-seum-navy">
-      {/* 사진을 자르지 않는다. 원본 비율대로 흐르게 두고 글씨를 그 위에 겹친다. */}
-      {heroBg ? (
-        <img src={heroBg} alt="" className="block h-auto w-full" />
-      ) : (
-        <div className="min-h-[520px] w-full bg-gradient-to-br from-seum-navy via-[#22356e] to-seum-blue" />
-      )}
-
-      {/* 글씨 가독성용 막.
-          완전히 없애고 싶으면 아래 div 한 줄을 통째로 지우면 된다.
-          글씨가 잘 안 보이면 숫자를 올릴 것 (15 → 25 → 40) */}
-      <div className="absolute inset-0 bg-seum-navy/15" />
-
-      {/* PC에서는 사진이 세로로 길어 글씨가 화면 아래로 밀리므로,
-          가운데가 아니라 위쪽에 붙여 첫 화면에 버튼까지 다 보이게 한다 */}
-      <div className="absolute inset-0 flex items-center md:items-start md:pt-[25vh]">
-        {/* 모바일은 오른쪽 세로 상담 띠(약 56px)를 피하려고 오른쪽 여백을 더 준다 */}
-        <div className="mx-auto w-full max-w-6xl pl-4 pr-20 text-right text-white sm:px-6">
-          <span className="mb-2 inline-block rounded-full bg-seum-blue/90 px-2.5 py-0.5 text-[10px] font-bold tracking-wide sm:mb-5 sm:px-4 sm:py-1.5 sm:text-sm">
-            {ITV_HERO.badge}
-          </span>
-
-          <h1 className="text-base font-black leading-tight drop-shadow sm:text-4xl md:text-5xl">
-            {ITV_HERO.slogan1}
-          </h1>
-          <p className="mt-1 text-xs font-bold text-seum-blue drop-shadow sm:mt-3 sm:text-2xl md:text-3xl">
-            <span className="text-white">역전</span>시키는 합격의 비결
-          </p>
-
-          <p className="ml-auto mt-6 hidden max-w-2xl text-sm leading-relaxed text-white/90 drop-shadow sm:block sm:text-base">
-            {ITV_HERO.desc}
-          </p>
-
-          <div className="mt-8 hidden flex-wrap items-center justify-end gap-2.5 sm:flex">
-            {HERO_CHIPS.map((f) => (
-              <span
-                key={f.label}
-                role="button"
-                onClick={() => go(f.href)}
-                className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold cursor-pointer backdrop-blur-sm transition hover:bg-white/20"
-              >
-                {f.label}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-center justify-end gap-2 sm:mt-9 sm:gap-3">
-            <button
-              onClick={() => go("/consult")}
-              className="bg-seum-blue px-3 py-1.5 text-[11px] font-bold text-white shadow-lg transition hover:bg-[#2a63c4] sm:px-7 sm:py-4 sm:text-base"
-            >
-              무료 상담 신청
-            </button>
-            <button
-              onClick={() => go("/home")}
-              className="border border-white/40 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/10 sm:px-7 sm:py-4 sm:text-base"
-            >
-              스피치 교육과정 →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      kicker={ITV_HERO.badge}
+      title={ITV_HERO.slogan1}
+      sub={`역전시키는 합격의 비결\n${ITV_HERO.desc || ""}`}
+      aside={aside}
+      buttons={[
+        { label: "무료 상담 신청", to: "/consult" },
+        { label: "스피치 교육과정", to: "/home" },
+      ]}
+    />
   );
 }
