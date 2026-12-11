@@ -33,8 +33,8 @@ export default function About() {
       </div>
 
       <section className="py-20">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 md:grid-cols-2">
-          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-white">
+        <div className="mx-auto grid max-w-5xl items-start gap-12 px-6 md:grid-cols-2">
+          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl bg-white md:sticky md:top-40">
             <img
               src={principalImg || ABOUT.principalImg}
               alt="세움스피치 원장 김지윤"
@@ -42,15 +42,20 @@ export default function About() {
             />
           </div>
           <div>
-            <p className="mb-2 text-sm font-medium text-slate-400">세움스피치</p>
-            <h2 className="mb-8 text-3xl font-extrabold leading-tight text-slate-800">
-              “Definite Change<br />and Pleasure”
-            </h2>
+            <h2 className="text-3xl font-extrabold tracking-[0.15em] text-slate-800">{ABOUT.motto}</h2>
+            <p className="mt-2 text-sm font-medium tracking-widest text-slate-400">{ABOUT.mottoKo}</p>
+            <p className="mb-8 mt-5 border-l-4 border-seum-blue pl-4 text-[17px] font-semibold leading-relaxed text-seum-navy">
+              {ABOUT.mottoMeaning[0]}
+              <br />
+              {ABOUT.mottoMeaning[1]}
+            </p>
             <div className="space-y-4 text-[15px] leading-relaxed text-slate-600">
               {ABOUT.greeting.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
+            <p className="mt-8 text-lg font-bold text-seum-navy">{ABOUT.closing}</p>
+            <p className="mt-2 text-sm font-semibold text-slate-500">{ABOUT.sign}</p>
           </div>
         </div>
       </section>
@@ -68,16 +73,16 @@ export default function About() {
 
       <section className="py-20">
         <div className="mx-auto max-w-4xl px-6">
-          <h2 className="mb-14 text-center text-2xl font-bold text-slate-800 md:text-3xl">
+          <h2 className="text-center text-2xl font-bold text-slate-800 md:text-3xl">
             세움스피치가 드리는 <span className="text-seum-blue">약속</span>
           </h2>
+          <p className="mb-14 mt-3 text-center text-slate-500">{ABOUT.promisesSub}</p>
           <div className="divide-y divide-slate-100">
             {ABOUT.promises.map((p, i) => {
-              const Icon = ICONS[i] || ICONS[0];
               return (
                 <div key={i} className="flex items-start gap-6 py-8">
-                  <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-slate-50 text-seum-blue">
-                    <Icon className="h-8 w-8" />
+                  <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-slate-50 text-xl font-extrabold text-seum-blue">
+                    {String(i + 1).padStart(2, "0")}
                   </div>
                   <div>
                     <h3 className="mb-2 text-lg font-bold text-slate-800">{p.title}</h3>
