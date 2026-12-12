@@ -9,7 +9,7 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const MODEL = "gpt-5-mini";
+const MODEL = "gpt-5.1";
 
 const SYSTEM_PROMPT = `너는 경찰공무원 채용 면접 전문 코치다.
 학생의 면접 답변을 보고, 담당 선생님이 참고할 분석을 쓴다. 학생에게 직접 보내는 글이 아니다.

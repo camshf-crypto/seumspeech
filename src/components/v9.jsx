@@ -40,18 +40,20 @@ export function Btn({ to = "#", children, outline, light, className = "", onClic
 }
 
 /** 페이지 첫 화면 (남색). points 가 있으면 오른쪽에 금색 테두리 박스 */
-export function PageHero({ kicker, title, sub, buttons = [], points, aside, children, compact }) {
+export function PageHero({ kicker, title, sub, buttons = [], points, aside, children }) {
   const split = points || aside;
+  // 오른쪽 박스가 없는 페이지는 낮게 (아카데미 소개·면접 페이지 등)
+  const compact = !split;
   return (
-    <section className={`relative overflow-hidden bg-seum-navy text-white ${compact ? "py-16 md:py-20" : "py-16 md:py-24"}`}>
+    <section className={`relative overflow-hidden bg-seum-navy text-white ${compact ? "py-10 md:py-14" : "py-14 md:py-20"}`}>
       <div className="pointer-events-none absolute -right-44 -top-44 h-[500px] w-[500px] rounded-full border border-gold/25" />
       <div className={`relative mx-auto max-w-6xl px-6 ${split ? "grid items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-14" : ""}`}>
         <div>
-          {kicker && <p className="mb-5 text-sm font-semibold text-gold">{kicker}</p>}
-          <h1 className="text-[34px] font-bold leading-[1.25] tracking-[-0.04em] md:text-[56px]">
+          {kicker && <p className={`text-sm font-semibold text-gold ${compact ? "mb-3" : "mb-5"}`}>{kicker}</p>}
+          <h1 className={`font-bold leading-[1.25] tracking-[-0.04em] ${compact ? "text-[28px] md:text-[42px]" : "text-[32px] md:text-[52px]"}`}>
             <Lines text={title} />
           </h1>
-          {sub && <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-slate-200 md:text-[17px]"><Lines text={sub} /></p>}
+          {sub && <p className={`max-w-2xl text-[15px] leading-relaxed text-slate-200 md:text-[17px] ${compact ? "mt-3" : "mt-6"}`}><Lines text={sub} /></p>}
           {children}
           {buttons.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-3">

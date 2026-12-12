@@ -23,7 +23,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const MODEL = Deno.env.get("OPENAI_MODEL") || "gpt-5-mini";
+const MODEL = Deno.env.get("OPENAI_MODEL") || "gpt-5.1";
 // 생각을 얼마나 할지. 결과가 약하면 Supabase 비밀값 CONCEPT_EFFORT=medium 으로 올린다
 const EFFORT = Deno.env.get("CONCEPT_EFFORT") || "low";
 const LIMIT = 5;

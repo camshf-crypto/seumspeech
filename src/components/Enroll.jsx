@@ -38,11 +38,11 @@ export default function Enroll() {
   const next = () => setStart((s) => Math.min(maxStart, s + 1));
 
   return (
-    <section className="bg-ivory py-20">
+    <section className="bg-slate-50 py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <span className="mx-auto mb-5 block h-px w-12 bg-gold" />
-        <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
-          지금 바로 <span className="text-gold-dark">수강신청</span> 하세요
+        <p className="mb-2 text-center text-sm text-slate-400">SEUM SPEECH CLASS</p>
+        <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
+          지금 바로 <span className="text-seum-blue">수강신청</span> 하세요
         </h2>
 
         <div className="relative">
@@ -69,15 +69,15 @@ export default function Enroll() {
                     <Badge type={c.badge} />
 
                     <div className="px-5 pb-6 pt-7">
-                      <h3 className="mb-1 pr-16 text-lg font-bold text-ink">{c.title}</h3>
+                      <h3 className="mb-1 pr-16 text-lg font-bold text-slate-800">{c.title}</h3>
                       <p className="mb-4 text-sm text-slate-400">{c.teacher}</p>
 
                       <div className="mb-1 flex items-center gap-2 text-sm text-slate-600">
-                        <CalIcon className="h-4 w-4 text-gold-dark" />
+                        <CalIcon className="h-4 w-4 text-seum-blue" />
                         {c.period}
                       </div>
                       <div className="mb-5 flex items-center gap-2 text-sm text-slate-600">
-                        <ClockIcon className="h-4 w-4 text-gold-dark" />
+                        <ClockIcon className="h-4 w-4 text-seum-blue" />
                         {c.time}
                       </div>
 
@@ -87,7 +87,7 @@ export default function Enroll() {
                         className={`w-full py-2.5 text-sm font-semibold transition ${
                           c.badge === "마감"
                             ? "cursor-not-allowed bg-slate-200 text-slate-400"
-                            : "bg-seum-navy text-white hover:bg-deep"
+                            : "bg-seum-navy text-white hover:bg-[#24386f]"
                         }`}
                       >
                         {c.badge === "마감" ? "마감되었습니다" : "수강신청"}

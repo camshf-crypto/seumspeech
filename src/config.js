@@ -43,7 +43,7 @@ export const NAV = [
     href: "/course/speech-basic",
     sub: [
       { label: "스피치 기초", href: "/course/speech-basic" },
-      { label: "스피치 심화", href: "#" },
+      { label: "스피치 심화", href: "/course/speech-advanced" },
       { label: "발표불안 극복", href: "/course/anxiety" },
       { label: "프레젠테이션", href: "/course/presentation" },
     ],
@@ -64,7 +64,7 @@ export const NAV = [
     sub: [
       { label: "말하기 체질진단", href: "/diagnosis" },
       { label: "CEO·리더십", href: "/course/ceo" },
-      { label: "카메라 스피치", href: "#" },
+      { label: "카메라 스피치", href: "/course/camera" },
       { label: "기업교육·강연", href: "/corp" },
     ],
   },
@@ -829,7 +829,7 @@ export const NAVER_REVIEWS = [
 //  커뮤니티 - 상담신청 페이지
 // ════════════════════════════════════════════════
 export const CONSULT = {
-  courses: ["말하기 체질진단", "스피치", "프레젠테이션", "발성·발음(보이스)", "발표불안", "면접(취업)", "1:1 과정", "기업 강의"],
+  courses: ["말하기 체질진단", "스피치", "프레젠테이션", "발성·발음(보이스)", "발표불안", "CEO·리더십", "카메라 스피치", "면접(취업)", "1:1 과정", "기업 강의"],
   email: "seumspeech@naver.com",
   kakao: "http://pf.kakao.com/_YyATxb/chat",
 };

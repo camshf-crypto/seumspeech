@@ -10,10 +10,10 @@ export default function Branches() {
   const { img } = useSiteImages();
 
   return (
-    <section className="bg-ivory py-20">
+    <section className="bg-slate-50 py-20">
       <div className="mx-auto max-w-6xl px-6">
-        <h2 className="mb-12 text-center text-[26px] font-bold tracking-[-0.03em] text-ink md:text-[38px]">
-          <span className="text-gold-dark">세움스피치</span>에서 만나요
+        <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
+          <span className="text-seum-blue">세움스피치</span>에서 만나요
         </h2>
 
         <div className={`mx-auto grid gap-6 ${BRANCHES.length > 1 ? "max-w-3xl sm:grid-cols-2" : "max-w-xl"}`}>
@@ -39,16 +39,16 @@ export default function Branches() {
                 />
 
                 <div className="p-5">
-                  <h3 className="mb-2 text-lg font-bold text-ink">{b.name}</h3>
+                  <h3 className="mb-2 text-lg font-bold text-slate-800">{b.name}</h3>
                   <p className="mb-1 flex items-start gap-2 text-sm text-slate-500">
-                    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-dark" fill="none">
+                    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 flex-shrink-0 text-seum-blue" fill="none">
                       <path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z" stroke="currentColor" strokeWidth="1.6" />
                       <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.6" />
                     </svg>
                     {b.addr}
                   </p>
                   <p className="flex items-center gap-2 text-sm text-slate-500">
-                    <svg viewBox="0 0 24 24" className="h-4 w-4 flex-shrink-0 text-gold-dark" fill="none">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 flex-shrink-0 text-seum-blue" fill="none">
                       <path d="M6.5 4h3l1.5 4-2 1.5a12 12 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A16 16 0 014.5 6.2 2 2 0 016.5 4z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
                     </svg>
                     {b.tel}

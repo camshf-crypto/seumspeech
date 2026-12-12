@@ -8,7 +8,7 @@ import { useSiteImage } from "../lib/useSiteImage";
  *           사진은 흐리게(blur) + 어둡게 덮어서 보여 준다. 사진이 없으면 남색 배경만 나온다.
  */
 
-const SKY = "#C5AC7D";
+const SKY = "#5ec4ec";
 
 const STEPS = [
   { key: "understand", title: "이해", desc: ["스피치에 대한", "원리를 먼저 이해합니다."] },
@@ -162,18 +162,18 @@ function CenterCircle({ size = 334 }) {
   return (
     <div
       className="flex items-center justify-center rounded-full"
-      style={{ width: size, height: size, background: "#C5AC7D", boxShadow: "0 0 0 1px rgba(255,255,255,0.08)" }}
+      style={{ width: size, height: size, background: "#5aa8cf", boxShadow: "0 0 0 1px rgba(255,255,255,0.08)" }}
     >
       <div
         className="flex items-center justify-center rounded-full"
         style={{
           width: size * 0.925,
           height: size * 0.925,
-          border: "2.5px solid #102B55",
-          background: "#C5AC7D",
+          border: "2.5px solid #2f3854",
+          background: "linear-gradient(180deg, #66b2d8 0%, #5ea9cf 100%)",
         }}
       >
-        <p className="text-center font-bold leading-tight text-seum-navy" style={{ fontSize: size * 0.088 }}>
+        <p className="text-center font-bold leading-tight text-white" style={{ fontSize: size * 0.088 }}>
           8STEP
           <br />
           강의
@@ -187,7 +187,7 @@ export default function Steps() {
   const bg = useSiteImage("steps_bg", "/images/steps_bg.jpg");
 
   return (
-    <section className="relative overflow-hidden" style={{ background: "#102B55" }}>
+    <section className="relative overflow-hidden" style={{ background: "#33364a" }}>
       {/* 배경 사진: 흐리게 + 어둡게 */}
       {bg && (
         <img

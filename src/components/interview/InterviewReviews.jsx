@@ -20,7 +20,7 @@ export default function InterviewReviews() {
               key={i}
               className="rounded-2xl bg-white/10 p-6 backdrop-blur-sm ring-1 ring-white/15"
             >
-              <span className="inline-block rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-seum-navy">
+              <span className="inline-block rounded-full bg-seum-blue px-3 py-1 text-[11px] font-bold text-white">
                 {r.field}
               </span>
               <p className="mt-4 text-lg font-black leading-snug text-white">{r.result}</p>

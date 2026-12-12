@@ -16,10 +16,12 @@ import ReviewsPanel from "./ReviewsPanel";
 const OnlineClassRoom = lazy(() => import("../student/OnlineClassRoom"));
 import TeacherMemosTab from "./TeacherMemosTab";
 import TeacherMyPageTab from "./TeacherMyPageTab";
+import TeacherStudentsTab from "./TeacherStudentsTab";
 import GuideTour from "../../components/GuideTour";
 
 const MENUS = [
   { key: "schedule", label: "내 스케줄" },
+  { key: "students", label: "내 학생" },
   { key: "attendance", label: "출석 체크" },
   { key: "homework", label: "숙제 피드백" },
   { key: "interview_group", label: "단체반 수업" },
@@ -110,6 +112,8 @@ export default function TeacherLayout() {
     switch (active) {
       case "schedule":
         return <AvailabilityTab />;
+      case "students":
+        return <TeacherStudentsTab teacherId={profile.id} />;
       case "attendance":
         return <AttendanceTab />;
       case "homework":

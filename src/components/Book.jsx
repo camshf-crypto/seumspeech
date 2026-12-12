@@ -26,11 +26,11 @@ export default function Book() {
               {BOOK.badge}
             </span>
             <h2 className="mb-3 text-3xl font-extrabold text-white md:text-4xl">{BOOK.title}</h2>
-            <p className="mb-5 text-lg font-medium text-gold">{BOOK.subtitle}</p>
+            <p className="mb-5 text-lg font-medium text-sky-200">{BOOK.subtitle}</p>
             <p className="mb-8 leading-relaxed text-white/70">{BOOK.desc}</p>
             <button
               onClick={go}
-              className="rounded-xl bg-gold px-8 py-3.5 text-sm font-bold text-seum-navy transition hover:bg-[#d4bf96]"
+              className="rounded-xl bg-white px-8 py-3.5 text-sm font-bold text-seum-navy transition hover:bg-slate-100"
             >
               책 보러가기 →
             </button>

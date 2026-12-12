@@ -6,7 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY")!;
 const TRANSCRIBE_MODEL = Deno.env.get("TRANSCRIBE_MODEL") ?? "gpt-4o-transcribe";
-const FEEDBACK_MODEL = Deno.env.get("FEEDBACK_MODEL") ?? "gpt-5-mini";
+const FEEDBACK_MODEL = Deno.env.get("FEEDBACK_MODEL") ?? "gpt-5.1";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",

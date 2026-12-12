@@ -107,8 +107,8 @@ export default function InterviewHeader() {
 
       {/* 대형 드롭다운 (데스크탑) */}
       <div
-        className={`hidden overflow-hidden border-b border-[#e7e7e7] bg-white shadow-sm transition-all duration-300 ease-out md:block ${
-          hovered ? "max-h-[400px] opacity-100" : "pointer-events-none max-h-0 opacity-0"
+        className={`hidden overflow-hidden bg-white transition-all duration-300 ease-out md:block ${
+          hovered ? "max-h-[400px] border-b border-[#e7e7e7] opacity-100 shadow-sm" : "pointer-events-none max-h-0 opacity-0"
         }`}
         onMouseEnter={() => setHovered(true)}
       >

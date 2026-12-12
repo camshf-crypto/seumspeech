@@ -32,7 +32,7 @@ import Teachers from "./pages/Teachers";
 import LocationPage from "./pages/Location";
 import OneOnOne from "./pages/OneOnOne";
 import CoursePage from "./pages/CoursePage";
-import DiagnosisPage from "./pages/DiagnosisPage";
+import MockupPage from "./pages/MockupPage";
 import Corp from "./pages/Corp";
 import Reviews from "./pages/Reviews";
 import Consult from "./pages/Consult";
@@ -157,13 +157,17 @@ export default function App() {
   // 면접 사이트면 면접 전용 헤더, 아니면 스피치 헤더
   const isInterview = pathname.startsWith("/interview");
 
-  // 헤더 높이만큼 위 여백 (모바일 64px · PC 124px)
+  // 메인 페이지(/home, /interview)는 첫 화면이 헤더 뒤까지 꽉 차야 하므로 위 여백 없음
+  // 나머지 페이지는 헤더 높이만큼 위 여백 (모바일 64px · PC 124px)
+  const isMain =
+    pathname === "/home" ||
+    pathname === "/interview";
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900">
       {isInterview ? <InterviewHeader /> : <Header />}
       <FloatingQuick />
-      <main className="pt-16 md:pt-[124px]">
+      <main className={isMain ? "" : "pt-16 md:pt-[124px]"}>
         <Routes>
           <Route path="/home" element={<Home />} />
           <Route path="/interview" element={<InterviewHome />} />
@@ -190,7 +194,7 @@ export default function App() {
           <Route path="/location" element={<LocationPage />} />
           <Route path="/special/oneonone" element={<OneOnOne />} />
           <Route path="/course/:slug" element={<CoursePage />} />
-          <Route path="/diagnosis" element={<DiagnosisPage />} />
+          <Route path="/diagnosis" element={<MockupPage pageKey="diagnosis" />} />
           <Route path="/corp" element={<Corp />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/consult" element={<Consult />} />

@@ -11,17 +11,6 @@ export default function InterviewAbout() {
       {/* ───── 상단 타이틀 ───── */}
       <PageHero compact title="세움면접 소개" />
 
-      {/* ───── 합격률 강조 배너 ───── */}
-      <section className="bg-seum-navy py-16">
-        <div className="mx-auto max-w-4xl px-6 text-center text-white">
-          <p className="text-sm font-bold tracking-widest text-gold-dark">{ITV_ABOUT.slogan}</p>
-          <div className="mt-5 flex items-center justify-center gap-3">
-            <span className="text-5xl font-black sm:text-6xl">{ITV_ABOUT.passRate}</span>
-          </div>
-          <p className="mt-3 text-base font-semibold text-white/80">{ITV_ABOUT.passLabel}</p>
-        </div>
-      </section>
-
       {/* ───── 원장 인사말 ───── */}
       <section className="py-16">
         <div className="mx-auto max-w-5xl px-6">
