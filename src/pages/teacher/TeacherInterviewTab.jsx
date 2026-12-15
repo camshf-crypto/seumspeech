@@ -25,7 +25,7 @@ const FN_MAP = {
   police: "interview-ai-police",       // 경찰 (평가요소 5개, 항목당 10점)
   // company: "interview-ai-company",     // 사기업 (미배포)
   // hospital: "interview-ai-hospital",   // 병원 (미배포)
-  // transfer: "interview-ai-transfer",   // 편입 (미배포)
+  transfer: "interview-ai-transfer",   // 편입 (컨셉·활동매칭·스피치구조)
   // highschool: "interview-ai-high",     // 고입 (미배포)
 };
 const FN_FALLBACK = "interview-ai-feedback";
