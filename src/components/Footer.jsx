@@ -2,11 +2,11 @@ import { Link } from "react-router-dom";
 
 // 운영 법인 정보 — 바뀌면 여기만 고치면 된다
 const BIZ = {
-  company: "세움러닝(주)",
+  company: "세움스피치&영재 학원",
   ceo: "김지윤",
   bizNo: "817-31-01468",
   mailOrderNo: "2026-인천서해-0439",
-  address: "인천광역시 서구 가정로 451, 1129-1130호",
+  address: "서울특별시 마포구 독막로 230 5층",
   email: "company@seumlearning.com",
   privacyOfficer: "곽용신",
 };

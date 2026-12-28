@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { LINKS } from "../config";
 import { Ico } from "./common";
-import InquiryChatWidget from "./inquiry/InquiryChatWidget";
 
 export default function FloatingQuick() {
   const [open, setOpen] = useState(() =>
     typeof window === "undefined" ? true : window.innerWidth >= 768
   );
-  const [inquiryOpen, setInquiryOpen] = useState(false);
 
   const go = (href) => {
     if (href && href !== "#") window.location.href = href;
@@ -56,22 +54,18 @@ export default function FloatingQuick() {
               <span className="text-[9px] text-slate-500 md:hidden">전화</span>
             </button>
 
-            {/* 대화 시작하기 (사이트 내 채팅 위젯 열기) */}
-            <button
-              onClick={() => setInquiryOpen(true)}
-              className="flex flex-col items-center justify-center gap-1 border-t border-slate-200 bg-[#FEE500] py-2.5 text-seum-navy hover:brightness-95 md:gap-1.5 md:py-5"
+            {/* 카카오톡 채널 상담 (새 창) — 주소는 config.js 의 LINKS.kakao */}
+            <a
+              href={LINKS.kakao}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="카카오톡으로 상담하기"
+              className="flex flex-col items-center justify-center gap-1 border-t border-slate-200 bg-[#FEE500] py-2.5 text-[#3b1e1e] hover:brightness-95 md:gap-1.5 md:py-5"
             >
-              {/* 헤드셋 아이콘 */}
-              <svg viewBox="0 0 24 24" className="h-5 w-5 md:h-7 md:w-7" fill="none">
-                <path d="M4 13v-1a8 8 0 0116 0v1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <rect x="2.5" y="13" width="4" height="6" rx="2" fill="currentColor" />
-                <rect x="17.5" y="13" width="4" height="6" rx="2" fill="currentColor" />
-                <path d="M20 19v1a3 3 0 01-3 3h-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <circle cx="12" cy="23" r="1.3" fill="currentColor" />
-              </svg>
-              <span className="hidden text-center text-[12px] font-bold leading-tight md:block">대화<br />시작하기</span>
-              <span className="text-[9px] font-bold md:hidden">대화</span>
-            </button>
+              <Ico.kakao className="h-6 w-6 md:h-9 md:w-9" />
+              <span className="hidden text-center text-[12px] font-bold leading-tight md:block">카카오톡<br />상담하기</span>
+              <span className="text-[9px] font-bold md:hidden">카톡</span>
+            </a>
 
             {/* 상담 및 문의 (클릭 시 /consult 이동) */}
             <button
@@ -93,9 +87,6 @@ export default function FloatingQuick() {
           </button>
         )}
       </div>
-
-      {/* 대화 시작하기 채팅 위젯 */}
-      <InquiryChatWidget open={inquiryOpen} onClose={() => setInquiryOpen(false)} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import MockupPage from "./MockupPage";
+import ReelsSpeech from "./ReelsSpeech";
 import { MOCK_PAGES } from "../mockup/pages";
 import { COURSE_PAGES, ONEONONE, LINKS } from "../config";
 import { PageHero, JumpNav, Section, Title, Panels, Pillars, Weeks, Faq, Note, CtaBand, Lines } from "../components/v9";
@@ -55,6 +56,9 @@ function CardSection({ s, tone }) {
 export default function CoursePage() {
   const { slug } = useParams();
   const O = COURSE_PAGES[slug];
+
+  // 릴스 스피치(예전 카메라 스피치)는 전용 페이지
+  if (slug === "camera") return <ReelsSpeech />;
 
   // 리뉴얼 시안(v24)이 있는 과정은 시안 디자인 그대로 보여 준다
   if (MOCK_PAGES[slug]) return <MockupPage key={slug} pageKey={slug} />;

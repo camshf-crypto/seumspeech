@@ -22,7 +22,7 @@ export const IMAGES = {
 export const LINKS = {
   online: "/consult",                          // 온라인 문의하기 → 상담 문의 페이지
   schedule: "/enroll",                         // 개강일정 확인하기 → 수강신청 페이지
-  kakao: "http://pf.kakao.com/_YyATxb/chat",   // 카카오톡 상담 (채널 채팅)
+  kakao: "https://pf.kakao.com/_YyATxb",         // 카카오톡 채널 (친구 추가 · 채팅)
   enroll: "/enroll",                           // 수강신청 페이지
   tel: "02-2662-0991",                         // 상담 전화번호
   interview: "/interview",                     // ★ 세움면접 사이트
@@ -64,7 +64,7 @@ export const NAV = [
     sub: [
       { label: "말하기 체질진단", href: "/diagnosis" },
       { label: "CEO·리더십", href: "/course/ceo" },
-      { label: "카메라 스피치", href: "/course/camera" },
+      { label: "릴스 스피치", href: "/course/reels" },
       { label: "기업교육·강연", href: "/corp" },
     ],
   },
@@ -506,7 +506,7 @@ export const COURSE_PAGES = {
           { title: "투자·비즈니스", desc: "IR 피칭 · 사업 가치 전달 · 협상\n최종 실습: 투자자 대상 3분 피칭 및 예상 질의응답" },
           { title: "경영진·대외 커뮤니케이션", desc: "비전 스피치 · 연설 · 인터뷰" },
           { title: "조직·팀 리더십", desc: "회의 · 피드백 · 갈등관리" },
-          { title: "퍼스널 브랜딩", desc: "강연 · 카메라 스피치 · 전문가 이미지" },
+          { title: "퍼스널 브랜딩", desc: "강연 · 릴스 스피치 · 전문가 이미지" },
         ],
       },
       {
@@ -829,9 +829,9 @@ export const NAVER_REVIEWS = [
 //  커뮤니티 - 상담신청 페이지
 // ════════════════════════════════════════════════
 export const CONSULT = {
-  courses: ["말하기 체질진단", "스피치", "프레젠테이션", "발성·발음(보이스)", "발표불안", "CEO·리더십", "카메라 스피치", "면접(취업)", "1:1 과정", "기업 강의"],
+  courses: ["말하기 체질진단", "스피치", "프레젠테이션", "발성·발음(보이스)", "발표불안", "CEO·리더십", "릴스 스피치", "면접(취업)", "1:1 과정", "기업 강의"],
   email: "seumspeech@naver.com",
-  kakao: "http://pf.kakao.com/_YyATxb/chat",
+  kakao: "https://pf.kakao.com/_YyATxb",
 };
 
 // ════════════════════════════════════════════════

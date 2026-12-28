@@ -61,15 +61,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* 교육 철학 */}
-      <Section tone="ivory">
-        <Title title="말하기에도 체질이 있습니다." sub="같은 말하기 문제라도 원인이 다르면 교정 방법도 달라야 합니다." />
-        <div className="mx-auto max-w-2xl border border-[#e5e2da] bg-white p-8 text-center">
-          <h3 className="text-2xl font-bold text-seum-navy">진단이 먼저다. 훈련은 그다음이다.</h3>
-          <p className="mt-3 text-[#687282]">개인의 말하기 습관을 이해하고 필요한 훈련을 설계합니다.</p>
-        </div>
-      </Section>
-
       {/* 세 가지 힘 */}
       <Section tone="navy">
         <Title dark title="말하기를 이루는 세 가지 힘." sub="생각부터 목소리, 몸의 표현까지 통합적으로 훈련합니다." />

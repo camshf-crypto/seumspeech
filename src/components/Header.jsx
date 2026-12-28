@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { IMAGES, LINKS, NAV } from "../config";
 import { useAuth } from "../contexts/AuthContext";
-import { useSiteImages } from "../lib/useSiteImage";
+import { useLogo } from "../lib/useSiteImage";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -10,8 +10,7 @@ export default function Header() {
   const { user, role, signOut } = useAuth();
 
   // 콘텐츠 관리(스피치 사이트 → 기본 → 로고)에서 올린 이미지가 우선
-  const { img } = useSiteImages();
-  const logoSrc = img("logo", IMAGES.logo || "");
+  const logoSrc = useLogo("logo") || IMAGES.logo;
 
   const go = (href) => {
     if (href && href !== "#") window.location.href = href;
@@ -40,12 +39,8 @@ export default function Header() {
         </button>
 
         {/* 로고 (가운데) */}
-        <button onClick={() => go("/home")} className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
-          {logoSrc ? (
-            <img src={logoSrc} alt="세움스피치" className="h-10 w-auto object-contain md:h-12" />
-          ) : (
-            <span className="text-xl font-bold text-seum-navy">세움스피치</span>
-          )}
+        <button onClick={() => go("/home")} aria-label="세움스피치 홈" className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
+          {logoSrc && <img src={logoSrc} alt="세움스피치" className="h-10 w-auto object-contain md:h-12" />}
         </button>
 
         {/* 오른쪽: 로그인 (데스크탑) */}

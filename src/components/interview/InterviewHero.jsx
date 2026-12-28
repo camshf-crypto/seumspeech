@@ -38,14 +38,14 @@ export default function InterviewHero() {
             {ITV_HERO.badge}
           </span>
 
-          <h1 className="text-base font-black leading-tight drop-shadow sm:text-4xl md:text-5xl">
+          <h1 className="whitespace-pre-line break-keep text-base font-black leading-tight drop-shadow sm:text-4xl sm:leading-[1.25] md:text-[56px] md:leading-[1.25]">
             {ITV_HERO.slogan1}
           </h1>
-          <p className="mt-1 text-xs font-bold text-seum-blue drop-shadow sm:mt-3 sm:text-2xl md:text-3xl">
-            <span className="text-white">역전</span>시키는 합격의 비결
+          <p className="mt-1 text-xs font-bold text-gold drop-shadow sm:mt-3 sm:text-2xl md:text-3xl">
+            {ITV_HERO.slogan2}
           </p>
 
-          <p className="ml-auto mt-6 hidden max-w-2xl text-sm leading-relaxed text-white/90 drop-shadow sm:block sm:text-base">
+          <p className="ml-auto mt-6 hidden max-w-2xl whitespace-pre-line break-keep text-sm leading-relaxed text-white/90 drop-shadow sm:block sm:text-base">
             {ITV_HERO.desc}
           </p>
 

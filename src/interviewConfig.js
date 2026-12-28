@@ -21,8 +21,8 @@ export const ITV_FIELDS = [
   {
     key: "company",
     label: "공기업",
-    desc: "공사별 인재상과 NCS 직무역량으로 최종 합격까지",
-    tag: "NCS·직무역량·토론·PT",
+    desc: "공사별 인재상과 직무 질문에 맞춰 최종 합격까지",
+    tag: "인성·직무·토론·PT",
   },
   {
     key: "career",
@@ -34,10 +34,10 @@ export const ITV_FIELDS = [
 
 // 면접 히어로
 export const ITV_HERO = {
-  badge: "면접 합격률 1위",
-  slogan1: "최종 합격 결과로 증명합니다!!",
-  slogan2: "역전시키는 합격의 비결",
-  desc: "공무원·공기업부터 경력직·임원 면접까지. 준비 방법이 다르면 합격할 수 있습니다. 세움면접에서 최종 합격을 완성하세요.",
+  badge: "공무원 · 공기업 · 경력직 면접",
+  slogan1: "조직이 찾는 사람임을\n말로 증명하다",
+  slogan2: "2026년 합격률 93.7%",
+  desc: "좋은 답변은 이제 누구나 들고 옵니다.\n세움면접은 꼬리질문에도 흔들리지 않게 훈련합니다.",
 };
 
 // 면접 과정 (그룹반 + 1:1 구조)
@@ -61,7 +61,7 @@ export const ITV_COURSES = [
     field: "company",
     title: "공기업 면접",
     type: "group",
-    desc: "인성·NCS 직무·토론·PT까지, 공사별 면접 방식에 맞춰 실전 그룹 훈련을 합니다.",
+    desc: "인성·직무·토론·PT까지, 공사별 면접 방식에 맞춰 실전 그룹 훈련을 합니다.",
     badge: "인기",
   },
   {
@@ -122,7 +122,6 @@ export const ITV_NAV = [
     href: "/interview/company",
     sub: [
       { label: "공기업 면접", href: "/interview/company" },
-      { label: "NCS·직무역량", href: "/interview/company-ncs" },
       { label: "토론·PT 면접", href: "/interview/company-debate" },
     ],
   },
@@ -136,7 +135,7 @@ export const ITV_NAV = [
   },
   {
     label: "합격소식",
-    href: "/interview/pass",
+    href: "/interview#results",
     sub: [],
   },
   {

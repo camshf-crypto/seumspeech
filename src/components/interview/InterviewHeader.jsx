@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ITV_NAV } from "../../interviewConfig";
-import { useSiteImage } from "../../lib/useSiteImage";
+import { useLogo } from "../../lib/useSiteImage";
 import { useAuth } from "../../contexts/AuthContext";
 
 export default function InterviewHeader() {
@@ -10,7 +10,7 @@ export default function InterviewHeader() {
   const { user, role, signOut } = useAuth();
 
   // 콘텐츠 관리(면접 사이트 → 기본 → 로고) 슬롯
-  const logo = useSiteImage("interview_logo");
+  const logo = useLogo("interview_logo");
 
   const go = (href) => {
     if (href && href !== "#") window.location.href = href;
@@ -39,12 +39,8 @@ export default function InterviewHeader() {
         </button>
 
         {/* 로고 (가운데) */}
-        <button onClick={() => go("/interview")} className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
-          {logo ? (
-            <img src={logo} alt="세움면접" className="h-10 w-auto object-contain md:h-14" />
-          ) : (
-            <span className="text-xl font-bold text-seum-navy">세움면접</span>
-          )}
+        <button onClick={() => go("/interview")} aria-label="세움면접 홈" className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
+          {logo && <img src={logo} alt="세움면접" className="h-10 w-auto object-contain md:h-12" />}
         </button>
 
         {/* 오른쪽: 로그인 (데스크탑) */}

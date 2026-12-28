@@ -93,4 +93,47 @@ export function useSiteImage(slot, fallback = "") {
   return url;
 }
 
+/**
+ * 머리말 로고. 스피치("logo")와 면접("interview_logo")을 한 번에 읽어 브라우저에 기억해 둔다.
+ * → 페이지를 옮겨도 글자 로고가 먼저 나오지 않고 그림 로고가 바로 나온다.
+ *   콘텐츠 관리에서 로고를 바꾸면 다음에 열 때 새 로고로 바뀐다.
+ */
+export function useLogo(slot) {
+  const [url, setUrl] = useState(() => {
+    try {
+      return localStorage.getItem("seum_" + slot) || "";
+    } catch {
+      return "";
+    }
+  });
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const { data, error } = await supabase
+        .from("site_images")
+        .select("slot, image_url")
+        .in("slot", ["logo", "interview_logo"]);
+      if (error) {
+        console.error("[useLogo] 조회 실패:", error);
+        return;
+      }
+      (data ?? []).forEach((row) => {
+        if (!row.image_url) return;
+        try {
+          localStorage.setItem("seum_" + row.slot, row.image_url);
+        } catch {
+          // 저장이 막힌 브라우저에서는 기억하지 않고 그냥 보여 준다
+        }
+        if (alive && row.slot === slot) setUrl(row.image_url);
+      });
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [slot]);
+
+  return url;
+}
+
 export default useSiteImages;

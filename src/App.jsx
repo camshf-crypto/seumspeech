@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { initNativePush } from "./lib/nativePush";
 import Header from "./components/Header";
 import InterviewHeader from "./components/interview/InterviewHeader";
@@ -14,15 +14,7 @@ import HighSchool from "./pages/Interview/HighSchool";
 import University from "./pages/Interview/University";
 import Transfer from "./pages/Interview/Transfer";
 import Graduate from "./pages/Interview/Graduate";
-import PublicOfficial from "./pages/Interview/PublicOfficial";
-import LocalOfficial from "./pages/Interview/LocalOfficial";
-import SeoulOfficial from "./pages/Interview/SeoulOfficial";
-import Military from "./pages/Interview/Military";
-import Company from "./pages/Interview/Company";
-import CompanyNCS from "./pages/Interview/CompanyNCS";
-import CompanyDebate from "./pages/Interview/CompanyDebate";
-import Career from "./pages/Interview/Career";
-import Executive from "./pages/Interview/Executive";
+import InterviewCourse from "./pages/Interview/InterviewCourse";
 import InterviewAbout from "./pages/Interview/InterviewAbout";
 import EnrollPage from "./components/EnrollPage";
 import OnlineEnroll from "./pages/OnlineEnroll";
@@ -32,7 +24,7 @@ import Teachers from "./pages/Teachers";
 import LocationPage from "./pages/Location";
 import OneOnOne from "./pages/OneOnOne";
 import CoursePage from "./pages/CoursePage";
-import MockupPage from "./pages/MockupPage";
+import DiagnosisPage from "./pages/DiagnosisPage";
 import Corp from "./pages/Corp";
 import Reviews from "./pages/Reviews";
 import Consult from "./pages/Consult";
@@ -175,15 +167,15 @@ export default function App() {
           <Route path="/interview/exam" element={<University />} />
           <Route path="/interview/transfer" element={<Transfer />} />
           <Route path="/interview/grad" element={<Graduate />} />
-          <Route path="/interview/public" element={<PublicOfficial />} />
-          <Route path="/interview/public-local" element={<LocalOfficial />} />
-          <Route path="/interview/public-seoul" element={<SeoulOfficial />} />
-          <Route path="/interview/public-military" element={<Military />} />
-          <Route path="/interview/company" element={<Company />} />
-          <Route path="/interview/company-ncs" element={<CompanyNCS />} />
-          <Route path="/interview/company-debate" element={<CompanyDebate />} />
-          <Route path="/interview/career" element={<Career />} />
-          <Route path="/interview/executive" element={<Executive />} />
+          <Route path="/interview/public" element={<InterviewCourse key="public" path="public" />} />
+          <Route path="/interview/public-local" element={<InterviewCourse key="public-local" path="public-local" />} />
+          <Route path="/interview/public-seoul" element={<InterviewCourse key="public-seoul" path="public-seoul" />} />
+          <Route path="/interview/public-military" element={<InterviewCourse key="public-military" path="public-military" />} />
+          <Route path="/interview/company" element={<InterviewCourse key="company" path="company" />} />
+          <Route path="/interview/company-ncs" element={<Navigate to="/interview/company" replace />} />
+          <Route path="/interview/company-debate" element={<InterviewCourse key="company-debate" path="company-debate" />} />
+          <Route path="/interview/career" element={<InterviewCourse key="career" path="career" />} />
+          <Route path="/interview/executive" element={<InterviewCourse key="executive" path="executive" />} />
           <Route path="/interview/about" element={<InterviewAbout />} />
           <Route path="/interview/teachers" element={<Teachers />} />
           <Route path="/interview/location" element={<LocationPage />} />
@@ -194,7 +186,7 @@ export default function App() {
           <Route path="/location" element={<LocationPage />} />
           <Route path="/special/oneonone" element={<OneOnOne />} />
           <Route path="/course/:slug" element={<CoursePage />} />
-          <Route path="/diagnosis" element={<MockupPage pageKey="diagnosis" />} />
+          <Route path="/diagnosis" element={<DiagnosisPage />} />
           <Route path="/corp" element={<Corp />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/consult" element={<Consult />} />
