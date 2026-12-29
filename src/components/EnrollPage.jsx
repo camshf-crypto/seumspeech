@@ -139,7 +139,7 @@ function Detail({ item, onBack }) {
                 </span>
               </div>
               <h1 className="mb-3 text-3xl font-extrabold text-ink">{item.name}</h1>
-              <p className="mb-6 leading-relaxed text-slate-500">{DETAIL.tagline}</p>
+              <p className="mb-6 leading-relaxed text-slate-500">{item.tagline ?? DETAIL.tagline}</p>
 
               <div className="space-y-2 rounded-xl bg-ivory p-5 text-sm">
                 <div className="flex">
@@ -182,7 +182,7 @@ function Detail({ item, onBack }) {
         <section className="rounded-2xl bg-white p-8 shadow-sm">
           <h2 className="mb-5 text-xl font-bold text-ink">📋 커리큘럼</h2>
           <div className="space-y-3">
-            {DETAIL.curriculum.map((c, i) => (
+            {(item.curriculum ?? DETAIL.curriculum).map((c, i) => (
               <div key={i} className="overflow-hidden rounded-xl border border-slate-100">
                 <button
                   onClick={() => setOpenStep(openStep === i ? null : i)}

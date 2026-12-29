@@ -3,9 +3,24 @@ import { LINKS } from "../config";
 import { Ico } from "./common";
 
 export default function FloatingQuick() {
-  const [open, setOpen] = useState(() =>
-    typeof window === "undefined" ? true : window.innerWidth >= 768
-  );
+  // 처음 들어오면 PC·모바일 모두 펼쳐서 보여준다.
+  // 모바일은 화면이 좁아서, 손님이 한 번 접으면 다른 페이지로 옮겨도 접힌 채로 둔다 (창을 닫으면 다시 펼쳐짐)
+  const [open, setOpenState] = useState(() => {
+    if (typeof window === "undefined" || window.innerWidth >= 768) return true;
+    try {
+      return sessionStorage.getItem("seum_quick") !== "closed";
+    } catch {
+      return true;
+    }
+  });
+  const setOpen = (v) => {
+    setOpenState(v);
+    try {
+      sessionStorage.setItem("seum_quick", v ? "open" : "closed");
+    } catch {
+      /* 저장이 막힌 브라우저 — 이번 화면에서만 적용 */
+    }
+  };
 
   const go = (href) => {
     if (href && href !== "#") window.location.href = href;
