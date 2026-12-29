@@ -35,6 +35,17 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 // ⚠️ 아래 경로는 EnrollmentRequestForm.jsx 가 실제로 있는 위치에 맞게 고칠 것
 import EnrollmentRequestForm from "./pages/student/EnrollmentRequestForm";
+import AcademyLayout from "./components/academy/AcademyLayout";
+import AcademyHome from "./pages/Academy/AcademyHome";
+import AcademyMethod from "./pages/Academy/AcademyMethod";
+import AcademyElementary from "./pages/Academy/AcademyElementary";
+import AcademyMiddle from "./pages/Academy/AcademyMiddle";
+import AcademyHigh from "./pages/Academy/AcademyHigh";
+import AcademyElements from "./pages/Academy/AcademyElements";
+import AcademySai from "./pages/Academy/AcademySai";
+import AcademyConsult from "./pages/Academy/AcademyConsult";
+import AcademyCenter from "./pages/Academy/AcademyCenter";
+import AcademyBriefing from "./pages/Academy/AcademyBriefing";
 import AdminLayout from "./pages/admin/AdminLayout";
 import TeacherLayout from "./pages/teacher/TeacherLayout";
 import StudentLayout from "./pages/student/StudentLayout";
@@ -72,6 +83,30 @@ export default function App() {
           <Route path="/online/enroll" element={<OnlineEnroll />} />
           <Route path="/online/checkout" element={<Checkout />} />
         </Routes>
+        <Footer />
+      </div>
+    );
+  }
+
+  // 세움영재원 — 메뉴와 로고는 스피치와 같은 모양, 푸터는 같은 것
+  if (pathname === "/gifted" || pathname.startsWith("/gifted/")) {
+    return (
+      <div className="min-h-screen bg-white font-sans text-slate-900">
+        <AcademyLayout>
+          <Routes>
+            <Route path="/gifted" element={<AcademyHome />} />
+            <Route path="/gifted/method" element={<AcademyMethod />} />
+            <Route path="/gifted/elementary" element={<AcademyElementary />} />
+            <Route path="/gifted/middle" element={<AcademyMiddle />} />
+            <Route path="/gifted/high" element={<AcademyHigh />} />
+            <Route path="/gifted/elements" element={<AcademyElements />} />
+            <Route path="/gifted/sai" element={<AcademySai />} />
+            <Route path="/gifted/consultation" element={<AcademyConsult />} />
+            <Route path="/gifted/center" element={<AcademyCenter />} />
+            <Route path="/gifted/briefing" element={<AcademyBriefing />} />
+            <Route path="/gifted/*" element={<Navigate to="/gifted" replace />} />
+          </Routes>
+        </AcademyLayout>
         <Footer />
       </div>
     );

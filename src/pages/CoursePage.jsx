@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import MockupPage from "./MockupPage";
 import ReelsSpeech from "./ReelsSpeech";
 import { MOCK_PAGES } from "../mockup/pages";
@@ -57,8 +57,9 @@ export default function CoursePage() {
   const { slug } = useParams();
   const O = COURSE_PAGES[slug];
 
-  // 릴스 스피치(예전 카메라 스피치)는 전용 페이지
-  if (slug === "camera") return <ReelsSpeech />;
+  // 릴스 스피치는 전용 페이지. 예전 주소(/course/camera)로 들어오면 새 주소로 보낸다
+  if (slug === "reels") return <ReelsSpeech />;
+  if (slug === "camera") return <Navigate to="/course/reels" replace />;
 
   // 리뉴얼 시안(v24)이 있는 과정은 시안 디자인 그대로 보여 준다
   if (MOCK_PAGES[slug]) return <MockupPage key={slug} pageKey={slug} />;

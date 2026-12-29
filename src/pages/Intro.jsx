@@ -1,15 +1,15 @@
 import { INTRO } from "../config";
 import { useSiteImage } from "../lib/useSiteImage";
 
-// 온라인 수업 문구 — config.js에 INTRO.online을 넣으면 그쪽이 우선
-const ONLINE_DEFAULT = {
-  eng: "ONLINE CLASS",
-  title: "온라인 스피치",
-  desc1: "어디서든 듣는 6주 스피치 단체반",
-  desc2: "강의 + 6명 소그룹 실습 + 음성 분석",
-  keywords: ["6주 과정", "소그룹 실습", "피드백·숙제", "음성 분석"],
-  btn: "온라인 수업 보기",
-  link: "/online",
+// 세움영재원 홈페이지는 src/pages/Academy 폴더에 있다 (주소 /gifted)
+const ACADEMY = {
+  eng: "Seum Academy",
+  title: "영재원",
+  desc1: "이제 입시는 구술의 시대",
+  desc2: "내 생각을 말로 증명합니다!",
+  keywords: ["중입", "고입", "대입", "컨설팅"],
+  btn: "영재원 홈페이지 바로가기",
+  link: "/gifted",
   bg: "",
 };
 
@@ -24,7 +24,7 @@ const TONES = {
     accent: "text-amber-300",
     fallback: "bg-stone-700",
   },
-  online: {
+  academy: {
     overlay: "bg-gradient-to-b from-teal-800/70 to-slate-900/85",
     accent: "text-teal-300",
     fallback: "bg-teal-900",
@@ -83,7 +83,7 @@ export default function Intro() {
       <div className="flex min-h-screen flex-col md:flex-row">
         <Side data={INTRO.speech} tone="speech" bgSlot="intro_speechBg" />
         <Side data={INTRO.interview} tone="interview" bgSlot="intro_interviewBg" />
-        <Side data={INTRO.online ?? ONLINE_DEFAULT} tone="online" bgSlot="intro_onlineBg" />
+        <Side data={ACADEMY} tone="academy" bgSlot="intro_academyBg" />
       </div>
     </div>
   );

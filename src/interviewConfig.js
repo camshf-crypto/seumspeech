@@ -97,6 +97,9 @@ export const ITV_GALLERY = [
 //  면접 사이트 전용 메뉴 (스피치와 다름)
 //  아카데미 소개 · 공무원 · 공기업 · 경력직·임원 · 합격소식 · 커뮤니티
 // ════════════════════════════════════════════════
+// 네이버 블로그 합격후기 주소 — 따옴표 안에 붙여넣으면 메뉴 "합격소식"에서 새 창으로 열린다. 비어 있으면 메뉴에 안 나온다.
+export const BLOG_PASS_URL = "";
+
 export const ITV_NAV = [
   {
     label: "아카데미 소개",
@@ -136,7 +139,10 @@ export const ITV_NAV = [
   {
     label: "합격소식",
     href: "/interview#results",
-    sub: [],
+    sub: [
+      { label: "합격 사진", href: "/interview#results" },
+      ...(BLOG_PASS_URL ? [{ label: "네이버 블로그 합격후기", href: BLOG_PASS_URL }] : []),
+    ],
   },
   {
     label: "커뮤니티",

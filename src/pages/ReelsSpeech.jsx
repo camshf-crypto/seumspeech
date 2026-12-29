@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabase";
 import { Btn, Faq, Panels, Section, Title } from "../components/v9";
 
 /**
- * 릴스 스피치 (/course/camera) — 예전 "카메라 스피치"
+ * 릴스 스피치 (/course/reels)
  * 글은 아래 목록에서 고치면 화면에 바로 반영된다.
  * 대표 사진: public/images/principal.jpg (원장 소개와 같은 사진)
  * 상담 신청: 상담 문의 페이지와 같은 곳(inquiries)에 접수된다.

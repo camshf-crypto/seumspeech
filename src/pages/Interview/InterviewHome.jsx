@@ -9,7 +9,7 @@ import { ConsultForm, COURSES, fullName, GROUPS, REVIEW, REVIEW_PHOTOS, Story } 
 /**
  * 세움면접 메인 (/interview)
  *
- * 위에서부터: 첫 화면 → 합격 사진 → 후기 → 경험 찾는 수업 → 9개 과정 → 수업 순서 → 단체반·1:1
+ * 위에서부터: 첫 화면 → 합격 사진 → 후기 → 경험 찾는 수업 → 8개 과정 → 수업 순서 → 단체반·1:1
  *            → 교육 현장 → 대표 소개 → 자주 묻는 질문 → 전원 합격 → 상담 → 지점
  * 합격 사진·후기 글은 InterviewCourse.jsx 의 REVIEW_PHOTOS · REVIEW 를 같이 쓴다. (한 곳만 고치면 다 바뀐다)
  * 첫 화면 글은 interviewConfig.js 의 ITV_HERO.

@@ -27,6 +27,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        // 세움영재원 홈페이지(public/academy)는 앱과 따로 도는 페이지라 미리 저장하지 않는다
+        globIgnores: ["**/node_modules/**/*", "sw.js", "workbox-*.js", "academy/**"],
         // 서비스 워커가 이 주소들은 index.html 로 바꿔치기하지 않게 한다.
         // 스케줄 전용 PWA(schedule.html + schedule.webmanifest)가 따로 뜨려면 필요하다.
         navigateFallbackDenylist: [
@@ -36,6 +38,7 @@ export default defineConfig({
           /^\/schedule\.webmanifest/,
           /^\/teacher-schedule\.html/,
           /^\/teacher-schedule\.webmanifest/,
+          /^\/academy/,
         ],
         importScripts: ["push-sw.js"],
       },

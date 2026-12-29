@@ -94,7 +94,7 @@ export const ADDRESS = {
 export const INTRO = {
   speech: {
     eng: "Seum Speech",
-    title: "세움스피치",
+    title: "직장인 스피치",
     desc1: "수학에 공식이 있다면",
     desc2: "스피치에는 패턴이 있습니다!",
     keywords: ["스피치", "프레젠테이션", "발성발음", "발표불안", "보이스"],
@@ -104,7 +104,7 @@ export const INTRO = {
   },
   interview: {
     eng: "Seum Interview",
-    title: "세움면접",
+    title: "취업 면접",
     desc1: "최종 합격 결과로 증명합니다!!",
     desc2: "역전시키는 합격의 비결",
     keywords: ["공무원", "공기업", "경력직", "임원"],

@@ -13,7 +13,10 @@ export default function InterviewHeader() {
   const logo = useLogo("interview_logo");
 
   const go = (href) => {
-    if (href && href !== "#") window.location.href = href;
+    if (!href || href === "#") return;
+    // 블로그 같은 바깥 주소는 새 창으로 연다 (우리 사이트는 그대로 남는다)
+    if (/^https?:/.test(href)) window.open(href, "_blank", "noopener");
+    else window.location.href = href;
   };
 
   const myPath =
@@ -29,14 +32,17 @@ export default function InterviewHeader() {
       className="fixed left-0 top-0 z-40 w-full bg-white"
       onMouseLeave={() => setHovered(false)}
     >
-      {/* ───── 윗줄: 면접 바로가기 + 로고 + 로그인 ───── */}
+      {/* ───── 윗줄: 다른 사이트 바로가기 + 로고 + 로그인 ───── */}
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-[76px] md:px-8">
-        <button
-          onClick={() => go("/home")}
-          className="hidden text-[13px] font-semibold text-seum-navy transition hover:text-gold-dark md:block"
-        >
-          스피치 교육과정 바로가기 ↗
-        </button>
+        <div className="hidden items-center gap-3 text-[13px] font-semibold text-seum-navy md:flex">
+          <button onClick={() => go("/home")} className="transition hover:text-gold-dark">
+            스피치 ↗
+          </button>
+          <span className="h-3 w-px bg-slate-300" />
+          <button onClick={() => go("/gifted")} className="transition hover:text-gold-dark">
+            영재원 ↗
+          </button>
+        </div>
 
         {/* 로고 (가운데) */}
         <button onClick={() => go("/interview")} aria-label="세움면접 홈" className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
@@ -134,12 +140,14 @@ export default function InterviewHeader() {
       {/* 모바일 메뉴 */}
       {mobileOpen && (
         <nav className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-slate-100 bg-white md:hidden">
-          <button
-            onClick={() => go("/home")}
-            className="block w-full border-b border-slate-100 bg-ivory px-5 py-3.5 text-left text-sm font-bold text-seum-navy"
-          >
-            스피치 교육과정 바로가기 ↗
-          </button>
+          <div className="grid grid-cols-2 border-b border-slate-100 bg-ivory text-sm font-bold text-seum-navy">
+            <button onClick={() => go("/home")} className="border-r border-slate-200 py-3.5 text-center last:border-r-0">
+              스피치 ↗
+            </button>
+            <button onClick={() => go("/gifted")} className="border-r border-slate-200 py-3.5 text-center last:border-r-0">
+              영재원 ↗
+            </button>
+          </div>
 
           {ITV_NAV.map((m, i) => (
             <div key={m.label} className="border-b border-slate-100">

@@ -29,14 +29,17 @@ export default function Header() {
       className="fixed left-0 top-0 z-40 w-full bg-white"
       onMouseLeave={() => setHovered(false)}
     >
-      {/* ───── 윗줄: 면접 바로가기 + 로고 + 로그인 ───── */}
+      {/* ───── 윗줄: 다른 사이트 바로가기 + 로고 + 로그인 ───── */}
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-[76px] md:px-8">
-        <button
-          onClick={() => go(LINKS.interview)}
-          className="hidden text-[13px] font-semibold text-seum-navy transition hover:text-gold-dark md:block"
-        >
-          면접 교육과정 바로가기 ↗
-        </button>
+        <div className="hidden items-center gap-3 text-[13px] font-semibold text-seum-navy md:flex">
+          <button onClick={() => go(LINKS.interview)} className="transition hover:text-gold-dark">
+            취업 면접 ↗
+          </button>
+          <span className="h-3 w-px bg-slate-300" />
+          <button onClick={() => go("/gifted")} className="transition hover:text-gold-dark">
+            영재원 ↗
+          </button>
+        </div>
 
         {/* 로고 (가운데) */}
         <button onClick={() => go("/home")} aria-label="세움스피치 홈" className="flex items-center md:absolute md:left-1/2 md:-translate-x-1/2">
@@ -134,12 +137,14 @@ export default function Header() {
       {/* 모바일 메뉴 */}
       {mobileOpen && (
         <nav className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-slate-100 bg-white md:hidden">
-          <button
-            onClick={() => go(LINKS.interview)}
-            className="block w-full border-b border-slate-100 bg-ivory px-5 py-3.5 text-left text-sm font-bold text-seum-navy"
-          >
-            면접 교육과정 바로가기 ↗
-          </button>
+          <div className="grid grid-cols-2 border-b border-slate-100 bg-ivory text-sm font-bold text-seum-navy">
+            <button onClick={() => go(LINKS.interview)} className="border-r border-slate-200 py-3.5 text-center last:border-r-0">
+              취업 면접 ↗
+            </button>
+            <button onClick={() => go("/gifted")} className="border-r border-slate-200 py-3.5 text-center last:border-r-0">
+              영재원 ↗
+            </button>
+          </div>
 
           {NAV.map((m, i) => (
             <div key={m.label} className="border-b border-slate-100">
