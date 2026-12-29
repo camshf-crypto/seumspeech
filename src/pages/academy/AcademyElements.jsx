@@ -308,11 +308,6 @@ export default function AcademyElements() {
               </div>
             </div>
           </div>
-          <div className="element-lesson-bottom">
-            <strong>답변 하나를 완성하는 것이 목표가 아닙니다.</strong>
-            <p>근거를 검증하고, 다른 관점을 고려하며, 자신의 결론을 말하는 과정을 훈련합니다.</p>
-          </div>
-          <p className="fineprint">실제 AI 응답이나 학생 성과가 아닌 교육용 가상 예시입니다.</p>
         </section>
         <section className="growth-system-band" id="growth-system">
           <div className="section section-width">

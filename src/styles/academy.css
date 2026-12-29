@@ -257,7 +257,7 @@
   .academy .quote-icon { font-size:36px }
   .academy .parent-conclusion { grid-template-columns:1fr; gap:15px; margin-top:22px; padding-top:19px }
   .academy .parent-conclusion p { font-size:15px }
-  .academy .parent-conclusion strong { font-size:19px; padding-left:15px }
+  .academy .parent-conclusion strong { font-size:19px }
   .academy .question-box { padding:17px }
   .academy .question-box h3 { font-size:18px }
   .academy .comparison { grid-template-columns:1fr; gap:0 }
@@ -530,7 +530,6 @@
 .method-page .lesson-qa { padding:19px 22px; border:1px solid #e6dfd0; border-radius:0; background:#fff }
 .method-page .lesson-qa span { display:block; font-size:13px; color:#8b744b; font-weight:750; margin-bottom:7px }
 .method-page .lesson-qa p { margin:0; font-size:16px; line-height:1.65; color:#454e5b }
-.method-page .lesson-qa.question { }
 .method-page .lesson-qa.refined { background:var(--deep); border-color:var(--deep) }
 .method-page .lesson-qa.refined span { color:#d7bd8a }
 .method-page .lesson-qa.refined p { color:#fff; font-weight:600 }
@@ -710,7 +709,6 @@
   .elementary-page .elem-integrate { flex-direction:column; align-items:flex-start; gap:13px }
   .elementary-page .elem-growth-grid,.elementary-page .elem-path-grid { grid-template-columns:1fr; gap:12px }
   .elementary-page .elem-parent-report { grid-template-columns:1fr; padding:21px; gap:17px }
-  .elementary-page .elem-report-note { padding-left:14px }
   .elementary-page .elem-faq-layout { grid-template-columns:1fr; gap:0 }
   .elementary-page .elem-faq-layout .section-head { margin-bottom:20px }
   .elementary-page .elem-faq summary { font-size:16px }
