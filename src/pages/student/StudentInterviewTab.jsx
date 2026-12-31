@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import DebateSession from "./DebateSession";
 import UnivQuestionPicker from "./UnivQuestionPicker";
+import SchoolMajorSelect, { splitSchoolLabel } from "../../components/SchoolMajorSelect";
 import GuideTour from "../../components/GuideTour";
 import SpeechDrill from "./SpeechDrill";
 import SpeechTraining from "./SpeechTraining";
@@ -568,6 +569,10 @@ export default function StudentInterviewTab({ studentId, locked = false }) {
   // 대입 기출: 학교 / 학과 / 전형 선택값
   const [univPick, setUnivPick] = useState(null);
 
+  // 편입 기출: 학교·학과 목록 [{ key, label, count }]
+  const [transferList, setTransferList] = useState([]);
+  const [loadingTransfer, setLoadingTransfer] = useState(false);
+
   const questionsRef = useRef(questions);
   questionsRef.current = questions;
 
@@ -701,7 +706,8 @@ export default function StudentInterviewTab({ studentId, locked = false }) {
 
     setLoadingQ(true);
     const seriesList = getSeries(categoryKey, subKey);
-    const needsSeries = tabKey === "gichul" && seriesList.length > 0;
+    const isTransfer = categoryKey === "transfer" && tabKey === "gichul";
+    const needsSeries = isTransfer || (tabKey === "gichul" && seriesList.length > 0);
 
     if (needsSeries && !seriesKey) {
       setQuestions([]);
@@ -749,6 +755,49 @@ export default function StudentInterviewTab({ studentId, locked = false }) {
     setActiveSeries(null);
     setDebateQ(null);
   }, [activeTab]);
+
+  // 편입 기출: 등록된 학교·학과 목록을 만들고, 지난번에 고른 학교를 다시 연다
+  const transferKey = `seum_transfer_${studentId}`;
+  useEffect(() => {
+    if (assignment?.category_key !== "transfer" || activeTab !== "gichul") return;
+    let alive = true;
+    (async () => {
+      setLoadingTransfer(true);
+      const map = new Map();
+      const SIZE = 1000;   // Supabase 는 한 번에 1,000행까지만 돌려준다
+      for (let from = 0; ; from += SIZE) {
+        const { data, error } = await supabase
+          .from("interview_questions_v2")
+          .select("id, series_key, series_label")
+          .eq("category_key", "transfer")
+          .eq("tab_key", "gichul")
+          .eq("is_active", true)
+          .not("series_key", "is", null)
+          .order("id")
+          .range(from, from + SIZE - 1);
+        if (error) console.error("편입 학교 목록 조회 실패:", error);
+        (data ?? []).forEach((r) => {
+          const it = map.get(r.series_key) ?? { key: r.series_key, label: r.series_label || r.series_key, count: 0 };
+          it.count += 1;
+          map.set(r.series_key, it);
+        });
+        if ((data ?? []).length < SIZE) break;
+      }
+      if (!alive) return;
+      setTransferList([...map.values()]);
+      setLoadingTransfer(false);
+      let last = null;
+      try { last = localStorage.getItem(transferKey); } catch { /* 저장소를 못 쓰면 넘어간다 */ }
+      if (last && map.has(last)) setActiveSeries(last);
+    })();
+    return () => { alive = false; };
+    // eslint-disable-next-line
+  }, [assignment, activeTab, studentId]);
+
+  const pickTransfer = (key) => {
+    setActiveSeries(key);
+    try { if (key) localStorage.setItem(transferKey, key); } catch { /* 저장소를 못 쓰면 넘어간다 */ }
+  };
 
   useEffect(() => {
     if (!studentId) return;
@@ -1009,6 +1058,8 @@ export default function StudentInterviewTab({ studentId, locked = false }) {
   // 공무원 등: 상수 직렬 버튼 / 대입: 학교·학과·전형 드롭다운
   const showSeriesPicker = isGichulTab && !isUniv && seriesList.length > 0;
   const showUnivPicker = isGichulTab && isUniv;
+  // 편입: 학교 → 학과 드롭다운
+  const showTransferPicker = isGichulTab && assignment.category_key === "transfer";
 
   const materials = getMaterials(assignment.category_key, assignment.sub_key);
   const isMaterialsTab = activeTab === "materials";
@@ -1031,6 +1082,9 @@ export default function StudentInterviewTab({ studentId, locked = false }) {
       sr = ` (${getSeriesLabel(assignment.category_key, assignment.sub_key, activeSeries)})`;
     } else if (showUnivPicker && univPick) {
       sr = ` (${univPick.univ} · ${univPick.major} · ${univPick.admission})`;
+    } else if (showTransferPicker && activeSeries) {
+      const t = splitSchoolLabel(transferList.find((x) => x.key === activeSeries)?.label);
+      sr = ` (${t.school} · ${t.major})`;
     }
     return `${c}${s} 면접${tb}${sr}`;
   };
@@ -1132,6 +1186,8 @@ export default function StudentInterviewTab({ studentId, locked = false }) {
         hint = "직렬을 선택하면 해당 직렬의 기출문제가 표시됩니다.";
       } else if (showUnivPicker && !univPick) {
         hint = "학교, 학과, 전형을 선택하면 기출문제가 표시됩니다.";
+      } else if (showTransferPicker && !activeSeries) {
+        hint = "학교와 학과를 선택하면 기출문제가 표시됩니다.";
       }
       return (
         <p className="rounded-xl border border-dashed border-slate-300 py-10 text-center text-slate-400">
@@ -1501,6 +1557,18 @@ export default function StudentInterviewTab({ studentId, locked = false }) {
       {showUnivPicker && (
         <div data-guide="iv-univ">
           <UnivQuestionPicker studentId={studentId} value={univPick} onSelect={setUnivPick} />
+        </div>
+      )}
+
+      {/* 편입: 학교 → 학과 드롭다운 */}
+      {showTransferPicker && (
+        <div className="no-print mb-5 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+          <SchoolMajorSelect
+            items={transferList}
+            value={activeSeries}
+            onChange={pickTransfer}
+            loading={loadingTransfer}
+          />
         </div>
       )}
 

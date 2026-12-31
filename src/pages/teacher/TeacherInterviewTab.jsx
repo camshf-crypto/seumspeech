@@ -3,6 +3,7 @@ import { supabase } from "../../lib/supabase";
 import PtReview from "./PtReview";
 import TeacherMockPanel from "./TeacherMockPanel";
 import GuideTour from "../../components/GuideTour";
+import SchoolMajorSelect from "../../components/SchoolMajorSelect";
 import ConceptMaker from "./ConceptMaker";
 import {
   getCategory,
@@ -704,7 +705,8 @@ export default function TeacherClassInterview({ courseType = "group" }) {
         _answer: ansMap[question.id] ?? null,
       }));
 
-      if (activeTab !== PERSONAL_TAB && isSharedContent(category_key, activeTab))
+      // 편입은 학교마다 같은 질문이 있을 수 있어 중복을 지우지 않는다
+      if (activeTab !== PERSONAL_TAB && category_key !== "transfer" && isSharedContent(category_key, activeTab))
         merged = dedupeByQuestion(merged);
 
       if (activeTab === "gichul") {
@@ -751,6 +753,7 @@ export default function TeacherClassInterview({ courseType = "group" }) {
 
   // ── 화면에 보일 목록 계산 ─────────────────────────────
   const isGichul = activeTab === "gichul" && selClass?.assignment?.category_key !== "univ";
+  const isTransferGichul = activeTab === "gichul" && selClass?.assignment?.category_key === "transfer";
   const isUnivGichul = activeTab === "gichul" && selClass?.assignment?.category_key === "univ";
   const isPt = activeTab === "pt";
   const isPersonal = activeTab === PERSONAL_TAB;
@@ -781,6 +784,13 @@ export default function TeacherClassInterview({ courseType = "group" }) {
           return acc;
         }, {})
       ).sort((a, b) => b[1] - a[1])
+    : [];
+
+  // 편입: 학교·학과가 적힌 문항만 (학교가 없는 예전 문항은 학생이 답변했을 때만 보인다)
+  const transferItems = isTransferGichul
+    ? allSeries
+        .filter(([k]) => k !== NO_SERIES || studentSeries.includes(NO_SERIES))
+        .map(([k, count]) => ({ key: k, label: k === NO_SERIES ? "공통" : seriesLabelMap[k] ?? k, count }))
     : [];
 
   const seriesButtons =
@@ -1429,8 +1439,24 @@ export default function TeacherClassInterview({ courseType = "group" }) {
                 </div>
               )}
 
+              {/* 편입 기출 — 학교 → 학과 드롭다운 */}
+              {isTransferGichul && !loading && rows.length > 0 && (
+                <div className="mb-4 rounded-xl bg-slate-50 p-3">
+                  <p className="mb-2 text-xs font-medium text-slate-500">
+                    {studentSeries.length > 0
+                      ? `${selStudent.name} 학생이 답변한 학교: ${studentSeries.map((k) => seriesLabelMap[k] ?? k).join(", ")}`
+                      : `${selStudent.name} 학생은 아직 기출에 답변하지 않았습니다. 학교와 학과를 선택하세요.`}
+                  </p>
+                  <SchoolMajorSelect
+                    items={transferItems}
+                    value={gichulView}
+                    onChange={setGichulView}
+                  />
+                </div>
+              )}
+
               {/* 기출 탭 — 직렬(경찰은 지방청) */}
-              {isGichul && !loading && rows.length > 0 && (
+              {isGichul && !isTransferGichul && !loading && rows.length > 0 && (
                 <div className="mb-4 rounded-xl bg-slate-50 p-3">
                   <div className="mb-2 flex items-center justify-between gap-3">
                     <p className="text-xs font-medium text-slate-500">
@@ -1523,7 +1549,7 @@ export default function TeacherClassInterview({ courseType = "group" }) {
                 <p className="rounded-xl border border-dashed border-slate-300 py-10 text-center text-slate-400">
                   {isGichul
                     ? rows.length > 0
-                      ? `위에서 ${seriesWord}을 선택하세요.`
+                      ? isTransferGichul ? "위에서 학교와 학과를 선택하세요." : `위에서 ${seriesWord}을 선택하세요.`
                       : "이 탭에 등록된 기출문제가 없습니다."
                     : isUnivGichul
                     ? univPicks.length === 0

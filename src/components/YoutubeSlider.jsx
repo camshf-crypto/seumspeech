@@ -13,7 +13,6 @@ export default function YoutubeSlider() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="mb-2 text-center text-sm text-slate-400">SEUM SPEECH TV</p>
         <h2 className="mb-12 text-center text-2xl font-bold text-slate-800 md:text-3xl">
           영상으로 만나는 <span className="text-seum-blue">세움스피치학원</span>
         </h2>

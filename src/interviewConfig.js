@@ -87,10 +87,10 @@ export const ITV_REVIEWS = [];
 
 // 면접 갤러리 캡션
 export const ITV_GALLERY = [
-  { caption: "실전 모의면접 현장" },
-  { caption: "1:1 집중 코칭" },
-  { caption: "소수정예 그룹반" },
-  { caption: "면접 영상 피드백" },
+  { caption: "면접 전략 수업" },
+  { caption: "개별 답변 코칭" },
+  { caption: "소수정예 그룹 수업" },
+  { caption: "모의면접 영상 촬영" },
 ];
 
 // ════════════════════════════════════════════════

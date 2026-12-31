@@ -121,14 +121,10 @@ export const INTRO = {
 //  title 은 영상 제목(자유롭게 수정)
 // ════════════════════════════════════════════════
 export const YOUTUBE = [
-  { id: "GsZ_mxoNNyI", title: "세움스피치학원 소개 영상" },
-  { id: "lWvv31P43jw", title: "발표불안 극복하기" },
-  { id: "nhbEcUfQDYk", title: "프레젠테이션 잘하는 법" },
+  { id: "e1sS1yXFHfg", title: "스피치강사를 시작한 이유" },
+  { id: "lWvv31P43jw", title: "단 5분만에 목소리 좋아지는 법" },
+  { id: "nhbEcUfQDYk", title: "딱 10분만에 발음 좋아지는 법" },
   { id: "lSeCn762j4A", title: "면접 합격 비결" },
-  { id: "", title: "발성 발음 트레이닝" },
-  { id: "", title: "스피치 패턴의 비밀" },
-  { id: "", title: "수강생 변화 스토리" },
-  { id: "", title: "세움스피치학원 Q&A" },
 ];
 
 // ════════════════════════════════════════════════

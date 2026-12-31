@@ -2,8 +2,9 @@ import { useSiteImage } from "../../lib/useSiteImage";
 import { ITV_GALLERY } from "../../interviewConfig";
 
 // 면접 교육현장 사진도 잘리지 않고 전체가 보이도록 object-contain으로 표시
-function GalleryItem({ slot, caption }) {
-  const img = useSiteImage(slot);
+// 콘텐츠 관리에 올린 사진이 있으면 그 사진, 없으면 public/images/itv-gallery1~4.jpg
+function GalleryItem({ slot, file, caption }) {
+  const img = useSiteImage(slot) || file;
   return (
     <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100">
       {img ? (
@@ -13,7 +14,7 @@ function GalleryItem({ slot, caption }) {
           사진
         </div>
       )}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 pt-14">
         <p className="text-sm font-semibold text-white">{caption}</p>
       </div>
     </div>
@@ -30,7 +31,7 @@ export default function InterviewGallery() {
 
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
           {ITV_GALLERY.map((g, i) => (
-            <GalleryItem key={i} slot={`interview_gallery${i + 1}`} caption={g.caption} />
+            <GalleryItem key={i} slot={`interview_gallery${i + 1}`} file={`/images/itv-gallery${i + 1}.jpg`} caption={g.caption} />
           ))}
         </div>
       </div>

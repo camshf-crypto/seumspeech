@@ -13,6 +13,7 @@ const LIST = [
     slot: "course2",
     t: "실력향상 프레젠테이션",
     d: "발표 자료부터 전달까지, 설득력 있는 발표의 모든 것을 익힙니다.",
+    file: "/images/course2.jpg", // public/images/course2.jpg (콘텐츠 관리 사진보다 먼저 쓴다)
     fallback: IMAGES.course2,
   },
   {
@@ -34,8 +35,8 @@ export default function Courses() {
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
           {LIST.map((c, i) => {
-            // 콘텐츠 관리에서 올린 사진이 우선, 없으면 config.js
-            const src = img(c.slot, "") || c.fallback;
+            // file 이 있으면 그 사진, 없으면 콘텐츠 관리에서 올린 사진, 그것도 없으면 config.js
+            const src = c.file || img(c.slot, "") || c.fallback;
 
             return (
               <a
