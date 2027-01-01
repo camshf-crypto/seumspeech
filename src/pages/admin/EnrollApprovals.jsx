@@ -31,14 +31,22 @@ export default function EnrollApprovals({ branchId }) {
     setOrders(data ?? []);
 
     // 예약금 입금 대기 (계좌이체 선납 — 원장이 통장 확인 후 [입금 확인])
+    // (orders 와 profiles 사이에 연결(외래키)이 없어 한 번에 못 가져온다 → 따로 불러 붙인다)
     let w = supabase
       .from("orders")
-      .select("*, student:student_id(id, name, email, phone)")
+      .select("*")
       .eq("status", "deposit_wait")
       .order("created_at", { ascending: false });
     if (branchId) w = w.eq("branch_id", branchId);
-    const { data: wd } = await w;
-    setWaits(wd ?? []);
+    const { data: wd, error: wErr } = await w;
+    if (wErr) console.error("예약금 대기 조회 실패:", wErr);
+    const sIds = [...new Set((wd ?? []).map((o) => o.student_id).filter(Boolean))];
+    let sMap = {};
+    if (sIds.length) {
+      const { data: ps } = await supabase.from("profiles").select("id, name, email, phone").in("id", sIds);
+      (ps ?? []).forEach((p) => (sMap[p.id] = p));
+    }
+    setWaits((wd ?? []).map((o) => ({ ...o, student: sMap[o.student_id] ?? null })));
 
     const { data: tc } = await supabase.from("profiles").select("id, name").eq("role", "teacher");
     setTeachers(tc ?? []);
